@@ -4,6 +4,7 @@ from datetime import date, timedelta
 from shapely.geometry import box, mapping
 
 from atlas import choose_candidates, join_seasons, sample_sites
+from compare_years import common_sites, compare_group
 from sources import bins, decode_rgb, representative
 
 
@@ -56,3 +57,25 @@ class AtlasChecks(unittest.TestCase):
         self.assertEqual((result["spring_count"], result["summer_count"]), (1, 2))
         self.assertFalse(result["paired"])
         self.assertIn(representative(observations), observations)
+
+    def test_two_year_comparison_uses_the_same_sites_and_weights(self):
+        def site(site_id, weight, spring_count, shift):
+            bands = {f"{season}_{band}": value for band in ("red", "green", "blue")
+                     for season, value in [("spring", .1), ("summer", .1 + shift)]}
+            return {"site_id": site_id, "block": "0_0", "lon": 23.7, "lat": 38.0,
+                    "weight_km2": weight, "worldcover_code": 30, "land_cover": "Grassland",
+                    "spring_count": spring_count, "summer_count": 3, **bands}
+
+        first = [site("a", 1, 3, .1), site("b", 3, 3, .3), site("c", 4, 3, .2)]
+        second = [site("c", 4, 1, .9), site("a", 1, 3, .3), site("b", 3, 2, .1)]
+        pairs = common_sites(first, second)
+        summary = compare_group(pairs, [2025, 2026], minimum_dates=2, seed=47)
+        self.assertEqual(summary["shared_sites"], 2)
+        self.assertEqual(summary["shared_area_fraction"], .5)
+        self.assertAlmostEqual(summary["years"]["2025"]["mean_change"]["red"], .25)
+        self.assertAlmostEqual(summary["difference"]["mean_change"]["red"], -.1)
+        stricter = compare_group(pairs, [2025, 2026], minimum_dates=3, seed=47)
+        self.assertEqual(stricter["shared_sites"], 1)
+        self.assertAlmostEqual(stricter["difference"]["mean_change"]["red"], .2)
+        with self.assertRaisesRegex(ValueError, "metadata differ"):
+            common_sites(first, [dict(second[0], lon=24.1), *second[1:]])

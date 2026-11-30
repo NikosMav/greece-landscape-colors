@@ -25,6 +25,8 @@ from sources import (
     season_catalog, worldcover_labels,
 )
 
+SITE_COLUMNS = ("site_id", "block", "lon", "lat", "weight_km2", "worldcover_code", "land_cover")
+
 
 def save_json(path, value):
     path.write_text(json.dumps(value, indent=2) + "\n")
@@ -33,6 +35,25 @@ def save_json(path, value):
 def national_frame(boundary):
     return shapely.union_all([shapely.make_valid(shape(f["geometry"]))
                               for f in boundary["features"]])
+
+
+def boundary_digest(boundary):
+    return hashlib.sha256(json.dumps(boundary, sort_keys=True).encode()).hexdigest()
+
+
+def load_saved_sites(directory, digest):
+    manifest = json.loads((directory / "scene_manifest.json").read_text())
+    if manifest["boundary_sha256"] != digest:
+        raise ValueError("The saved sites use a different boundary version.")
+    settings = json.loads((directory / "summary.json").read_text())["settings"]
+    sample_file = directory / "paired_sites.parquet"
+    sites = pq.read_table(sample_file, columns=list(SITE_COLUMNS)).to_pylist()
+    if not sites or len(sites) != len({site["site_id"] for site in sites}):
+        raise ValueError("The saved sample must contain unique site IDs and at least one site.")
+    with sample_file.open("rb") as sample_data:
+        checksum = hashlib.file_digest(sample_data, "sha256").hexdigest()
+    provenance = {"year": settings["year"], "paired_sites_sha256": checksum}
+    return sites, manifest["worldcover_tiles"], settings, provenance
 
 
 def sample_sites(country, km, count, seed):
@@ -140,10 +161,18 @@ def run(args):
     start = time.monotonic()
     output = args.output
     output.mkdir(parents=True, exist_ok=True)
-    with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", GDAL_HTTP_MAX_RETRY=2,
-                      GDAL_HTTP_TIMEOUT=25, GDAL_HTTP_CONNECTTIMEOUT=10):
-        boundary = get_json(BOUNDARY_URL)
-        country = national_frame(boundary)
+    boundary = get_json(BOUNDARY_URL)
+    country = national_frame(boundary)
+    digest = boundary_digest(boundary)
+    provenance = None
+    if args.sites_from:
+        sites, world_tiles, settings, provenance = load_saved_sites(args.sites_from, digest)
+        args.block_km = settings["block_km"]
+        args.sites_per_block = settings["sites_per_block"]
+        args.seed = settings["seed"]
+        args.benchmark_blocks = settings["benchmark_blocks"]
+        print(f"Reused {len(sites)} locations and reference labels from {provenance['year']}", flush=True)
+    else:
         sites = sample_sites(country, args.block_km, args.sites_per_block, args.seed)
         if args.benchmark_blocks:
             blocks = sorted({site["block"] for site in sites})
@@ -164,8 +193,9 @@ def run(args):
     tasks, manifest = choose_candidates(catalog, sites)
     save_json(output / "scene_manifest.json", {
         "catalogue": STAC, "collection": COLLECTION, "boundary_url": BOUNDARY_URL,
-        "boundary_sha256": hashlib.sha256(json.dumps(boundary, sort_keys=True).encode()).hexdigest(),
+        "boundary_sha256": digest,
         "worldcover_tiles": world_tiles,
+        **({"site_source": provenance} if provenance else {}),
         "scenes": [{**manifest[key], "sites_requested": len(tasks[key])} for key in sorted(tasks)],
     })
     observations, errors = fetch_observations(tasks, manifest, args.workers)
@@ -192,7 +222,7 @@ def redraw(output):
     summary_file = output / "summary.json"
     summary = json.loads(summary_file.read_text())
     boundary = get_json(BOUNDARY_URL)
-    digest = hashlib.sha256(json.dumps(boundary, sort_keys=True).encode()).hexdigest()
+    digest = boundary_digest(boundary)
     manifest = json.loads((output / "scene_manifest.json").read_text())
     if digest != manifest["boundary_sha256"]:
         raise ValueError("The current boundary differs from the one used for this sample.")
@@ -203,7 +233,7 @@ def redraw(output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=Path("runs/2025"))
+    parser.add_argument("--output", type=Path, help="Output directory, defaults to runs/<year>")
     parser.add_argument("--year", type=int, default=2025)
     parser.add_argument("--block-km", type=int, default=30)
     parser.add_argument("--sites-per-block", type=int, default=3)
@@ -211,11 +241,17 @@ if __name__ == "__main__":
     parser.add_argument("--workers", type=int, default=12)
     parser.add_argument("--benchmark-blocks", type=int, default=0,
                         help="Use only this many grid blocks for a transport check")
+    parser.add_argument("--sites-from", type=Path,
+                        help="Reuse the exact sample and reference labels from an earlier run")
     parser.add_argument("--report-only", action="store_true",
                         help="Regenerate the figure and statistics from a completed sample")
     args = parser.parse_args()
+    if args.output is None:
+        args.output = Path("runs") / str(args.year)
     if min(args.block_km, args.sites_per_block, args.workers) < 1 or args.benchmark_blocks < 0:
         parser.error("Block size, sites per block, and workers must be positive.")
+    if args.sites_from and (args.report_only or args.output.resolve() == args.sites_from.resolve()):
+        parser.error("--sites-from requires a sampling run with a separate output directory.")
     if args.report_only:
         redraw(args.output)
     else:

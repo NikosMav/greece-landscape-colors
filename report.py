@@ -29,16 +29,22 @@ def group_summary(rows, seed):
     if not eligible:
         return summary
 
+    changes = [[site[f"summer_{band}"] - site[f"spring_{band}"] for band in RGB]
+               for site in eligible]
+    return {**summary, **summarize_changes(eligible, changes, seed)}
+
+
+def summarize_changes(sites, changes, seed):
+    """Estimate weighted band changes and resample adjacent spatial blocks."""
     block_totals = defaultdict(lambda: np.zeros(4))
-    for row in eligible:
+    for row, change in zip(sites, changes, strict=True):
         col, line = map(int, row["block"].split("_"))
         weight = row["weight_km2"]
-        changes = [row[f"summer_{band}"] - row[f"spring_{band}"] for band in RGB]
-        block_totals[col // 2, line // 2] += weight * np.array([1, *changes])
+        block_totals[col // 2, line // 2] += weight * np.array([1, *change])
     totals = np.array([block_totals[key] for key in sorted(block_totals)])
     combined = totals.sum(axis=0)
-    summary["mean_change"] = dict(zip(RGB, (combined[1:] / combined[0]).tolist()))
-    summary["paired_bootstrap_blocks"] = len(totals)
+    summary = {"mean_change": dict(zip(RGB, (combined[1:] / combined[0]).tolist())),
+               "paired_bootstrap_blocks": len(totals), "block_bootstrap_95": None}
     if len(totals) >= 10:
         rng = np.random.default_rng(seed)
         draw = rng.integers(len(totals), size=(1999, len(totals)))

@@ -17,11 +17,17 @@ From April–May to July–August 2025, mean red-band reflectance increased by *
 | Area-weighted paired coverage | 97.7% |
 | Sentinel-2 scenes read | 579 |
 
-The project estimates seasonal differences in the clear observations of the 2025 sample. The 10 m pixels mix vegetation, soil, and other surfaces. View geometry, seasonal land use, and the cloud mask can influence the result. A second year will show which patterns recur.
+The project estimates seasonal differences in clear observations. The 10 m pixels mix vegetation, soil, and other surfaces. View geometry, seasonal land use, and the cloud mask can influence the result.
 
 [Seasonal reflectance distributions](results/2025/seasonal_distributions.png) show the spread and overlap behind the averages for the national sample and the four most-sampled land-cover classes. Each curve uses the same paired locations in both seasons and weights them by sampled land area. Each band is shown separately.
 
 [Full results and sensitivity check](results/2025/run-results.md) · [Sampling, sources, and limitations](docs/methods.md)
+
+### Did the seasonal shift recur in 2026?
+
+The comparison retained **335 of 356 locations**, representing **96.8% of the sampled land area**. Mean red-band reflectance rose from spring to summer in both years. Grassland and shrubland showed increases in both years, while cropland rose by **5.42 percentage points in 2025** and **0.14 in 2026** across 22 shared sites.
+
+[Read the two-year results and uncertainty intervals](results/2025-2026/README.md) · [View the 2026 coverage map](results/2026/greece_seasonal_colors.png)
 
 ## Phase 2 · Greek Lizard color comparison
 
@@ -49,15 +55,24 @@ python plot_distributions.py runs/replot-2025
 
 The distribution figure can also be regenerated directly from the bundled Parquet and summary files without downloading imagery or boundaries.
 
+Rebuild the two-year comparison from both published samples without downloading imagery.
+
+```bash
+python compare_years.py results/2025 results/2026 runs/2025-2026
+```
+
 To sample Sentinel-2 again from scratch, use the original sampling settings.
 
 ```bash
 python atlas.py --year 2025 --block-km 30 --sites-per-block 1 --seed 47 --output runs/2025
+python atlas.py --year 2026 --sites-from results/2025 --output runs/2026
 ```
 
 A full run reads remote raster blocks. The first run used about 10.7 GB of raster response payloads. Add `--benchmark-blocks 8` and choose a separate output folder for a quick connectivity check.
 
 ## Explore the published data
+
+The files below describe the first run. Equivalent files are available for the [2026 run](results/2026/).
 
 | File | Contents |
 | --- | --- |
@@ -66,4 +81,4 @@ A full run reads remote raster blocks. The first run used about 10.7 GB of raste
 | [Scene manifest](results/2025/scene_manifest.json) | Selected scenes, raster links, calibration metadata, and checksums |
 | [Summary](results/2025/summary.json) | Coverage, class estimates, intervals, and the three-date sensitivity check |
 
-Contains modified Copernicus Sentinel data 2025. © EuroGeographics for the administrative boundaries. © ESA WorldCover project 2021. See the [data sources and terms](docs/methods.md#data-sources) for details.
+Contains modified Copernicus Sentinel data 2025–2026. © EuroGeographics for the administrative boundaries. © ESA WorldCover project 2021. See the [data sources and terms](docs/methods.md#data-sources) for details.
