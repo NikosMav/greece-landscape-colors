@@ -1,0 +1,33 @@
+# Methods and limitations
+
+## Sampling design
+
+| Decision | Implementation |
+| --- | --- |
+| Geographic frame | GISCO Greece 2024 at 1:1 million, including the mainland and mapped islands. Small islets can fall outside the generalized geometry. |
+| Spatial sample | An equal-area EPSG:3035 grid with 30 km cells. For the 2025 run, draw one location uniformly over mapped land in each intersecting cell and weight it by the cell's mapped land area. |
+| Seasonal windows | April–May and July–August 2025. Split each window into four time bins. For each site and bin, select the lowest-cloud catalog scene below 70% scene-level cloud cover that intersects the point. |
+| Pixel screening | Keep Sentinel-2 L2A scene classes 4 and 5 and require valid values for all three visible bands. Read the visible bands at 10 m and the scene classification at 20 m using the nearest pixel in each source grid. Decode reflectance using the asset's scale and offset. |
+| Seasonal statistic | Choose the observed RGB triplet nearest the component-wise seasonal median. Require two usable distinct dates in each window to report a paired site. |
+| Land cover | Sample ESA WorldCover 2021 v200 at each location. Class labels describe the 2021 reference map. |
+| Aggregation | Estimate weighted mean summer-minus-spring changes. Where at least ten larger blocks are available, calculate exploratory 95% intervals using 1,999 bootstrap resamples of adjacent 2 × 2 groups of grid blocks. |
+
+The first run set a provisional 90% threshold for area-weighted paired coverage. Requiring at least three clear dates in each season provides a stricter sensitivity check. The bootstrap intervals are conditional on the paired sample and reflect geographic variation at the chosen block size.
+
+## Interpretation
+
+Point sampling covers the country at a coarse geographic scale. Mixed pixels, terrain shadow, viewing and illumination geometry, atmospheric residuals, and changes since the 2021 land-cover map can influence the measurements. Area weights represent the sampled land and do not adjust for cloud-related missingness. Some land-cover classes also have few paired locations.
+
+The initial motivation was to compare Greek landscapes with a documented Greek Lizard textile palette. The current study measures visible-band landscape reflectance. A future national-scale color illustration would need calibrated fabric swatches and a validated conversion from Sentinel-2 bands into a common color space.
+
+## Next validation
+
+1. Repeat the same analysis in a second year and compare the paired seasonal changes.
+2. Test sensitivity to timing, the shadow mask, the size of spatial bootstrap blocks, and alternate land-cover labels.
+3. Benchmark source-block-aligned sampling before increasing the sample density.
+
+## Data sources
+
+- [Copernicus Sentinel-2 L2A processing](https://sentiwiki.copernicus.eu/web/s2-processing), [band resolutions](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/UserGuides/Sentinel2BandsComposites.html), and [Element 84 Earth Search Collection 1](https://github.com/Element84/earth-search/blob/main/docs/collections/sentinel-2-l2a.md). Contains modified Copernicus Sentinel data 2025.
+- [GISCO Countries 2024](https://gisco-services.ec.europa.eu/distribution/v2/countries/countries-2024-units.html) and [administrative boundary use terms](https://ec.europa.eu/eurostat/en/web/gisco/geodata/administrative-units). © EuroGeographics for the administrative boundaries. The source permits noncommercial use with attribution.
+- [ESA WorldCover 2021 v200](https://esa-worldcover.org/en/data-access) and [product validation](https://worldcover2021.esa.int/data/docs/WorldCover_PVR_V2.0.pdf). © ESA WorldCover project 2021, CC BY 4.0.
