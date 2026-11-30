@@ -31,7 +31,9 @@ The comparison retained **335 of 356 locations**, representing **96.8% of the sa
 
 ## Phase 2 · Greek Lizard color comparison
 
-The textile comparison is pending. It requires calibrated swatches from a documented garment and validation of the conversion from satellite reflectance to a shared color space. The comparison would describe visible color overlap at the landscape scale. Concealment effectiveness is outside the scope of the study.
+The [first color benchmark](results/visible-color/README.md) tested how accurately Sentinel‑2’s three visible bands can recover CIE daylight colors from outdoor reference spectra. A fitted conversion reduced median error to about **2.9 ΔE00**, with larger errors on some held-out locations. This quantifies one source of uncertainty ahead of a textile comparison.
+
+The Greek Lizard comparison is pending. It requires measured swatches from a documented garment and field validation against visible-color measurements of Greek landscapes. The comparison would describe visible color overlap at the landscape scale. Concealment effectiveness is outside the scope of the study.
 
 ## Reproduce the analysis
 
