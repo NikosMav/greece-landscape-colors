@@ -1,0 +1,283 @@
+{
+  "sites": 356,
+  "blocks": 356,
+  "sample_frame_km2": 132032.5,
+  "paired_sites": 337,
+  "paired_area_fraction": 0.9767501409312517,
+  "by_land_cover": {
+    "Bare or sparse": {
+      "sites": 6,
+      "paired_sites": 6,
+      "paired_blocks": 6,
+      "paired_area_fraction": 1.0,
+      "mean_change": {
+        "red": 0.047685965109195594,
+        "green": 0.046760794559776414,
+        "blue": 0.039920227394865976
+      },
+      "block_bootstrap_95": null,
+      "paired_bootstrap_blocks": 5
+    },
+    "Built-up": {
+      "sites": 11,
+      "paired_sites": 11,
+      "paired_blocks": 11,
+      "paired_area_fraction": 1.0,
+      "mean_change": {
+        "red": -0.008495075741530835,
+        "green": 0.002896469936762508,
+        "blue": -0.004288386293019698
+      },
+      "block_bootstrap_95": {
+        "red": [
+          -0.01521018133536854,
+          0.004315364847297906
+        ],
+        "green": [
+          -0.014319240916852546,
+          0.006977397930276631
+        ],
+        "blue": [
+          -0.02147548792016982,
+          0.0032437336558672784
+        ]
+      },
+      "paired_bootstrap_blocks": 10
+    },
+    "Cropland": {
+      "sites": 23,
+      "paired_sites": 22,
+      "paired_blocks": 22,
+      "paired_area_fraction": 0.9994415416336767,
+      "mean_change": {
+        "red": 0.05423889710558355,
+        "green": 0.026816092319480834,
+        "blue": 0.02156591171894691
+      },
+      "block_bootstrap_95": {
+        "red": [
+          -0.002631327059760555,
+          0.10961998216639898
+        ],
+        "green": [
+          -0.003653424439595453,
+          0.058244607153983184
+        ],
+        "blue": [
+          -0.0030101496653771004,
+          0.045230158252670544
+        ]
+      },
+      "paired_bootstrap_blocks": 18
+    },
+    "Grassland": {
+      "sites": 104,
+      "paired_sites": 103,
+      "paired_blocks": 103,
+      "paired_area_fraction": 0.9721956263115442,
+      "mean_change": {
+        "red": 0.0495915427578527,
+        "green": 0.018014562500953537,
+        "blue": 0.01790483975056682
+      },
+      "block_bootstrap_95": {
+        "red": [
+          0.040901542855531124,
+          0.05876515137221156
+        ],
+        "green": [
+          0.013253117420992465,
+          0.02320417286854326
+        ],
+        "blue": [
+          0.01339981715016222,
+          0.022650819214120703
+        ]
+      },
+      "paired_bootstrap_blocks": 68
+    },
+    "Herbaceous wetland": {
+      "sites": 1,
+      "paired_sites": 1,
+      "paired_blocks": 1,
+      "paired_area_fraction": 1.0,
+      "mean_change": {
+        "red": 0.021699999999999997,
+        "green": 0.02550000000000001,
+        "blue": 0.0238
+      },
+      "block_bootstrap_95": null,
+      "paired_bootstrap_blocks": 1
+    },
+    "Permanent water": {
+      "sites": 16,
+      "paired_sites": 2,
+      "paired_blocks": 2,
+      "paired_area_fraction": 0.051728107355027336,
+      "mean_change": {
+        "red": -0.001610487171738233,
+        "green": -0.0056414987020633614,
+        "blue": -0.007677753818257631
+      },
+      "block_bootstrap_95": null,
+      "paired_bootstrap_blocks": 2
+    },
+    "Shrubland": {
+      "sites": 44,
+      "paired_sites": 44,
+      "paired_blocks": 44,
+      "paired_area_fraction": 1.0,
+      "mean_change": {
+        "red": 0.03106012630445335,
+        "green": 0.015766212038296513,
+        "blue": 0.014309459214843438
+      },
+      "block_bootstrap_95": {
+        "red": [
+          0.025539342612206032,
+          0.03732659493406823
+        ],
+        "green": [
+          0.012176945400495381,
+          0.02025431026250853
+        ],
+        "blue": [
+          0.010536468716115912,
+          0.018361603925779322
+        ]
+      },
+      "paired_bootstrap_blocks": 37
+    },
+    "Tree cover": {
+      "sites": 151,
+      "paired_sites": 148,
+      "paired_blocks": 148,
+      "paired_area_fraction": 0.9730842635504671,
+      "mean_change": {
+        "red": 0.00643904784547939,
+        "green": -0.003621031645320148,
+        "blue": -0.000950813448206813
+      },
+      "block_bootstrap_95": {
+        "red": [
+          -4.543514700327617e-05,
+          0.012841115011104123
+        ],
+        "green": [
+          -0.008699902118948022,
+          0.0010932792729231454
+        ],
+        "blue": [
+          -0.005850196713063207,
+          0.003502150272356787
+        ]
+      },
+      "paired_bootstrap_blocks": 80
+    }
+  },
+  "settings": {
+    "year": 2025,
+    "block_km": 30,
+    "sites_per_block": 1,
+    "seed": 47,
+    "workers": 24,
+    "benchmark_blocks": 0
+  },
+  "catalog_items": 6335,
+  "scenes_requested": 579,
+  "observations_with_scl": 2848,
+  "failed_scenes": [],
+  "elapsed_seconds": 890.7,
+  "software": {
+    "python": "3.12.14",
+    "rasterio": "1.5.2",
+    "gdal": "3.12.2"
+  },
+  "coverage_by_min_dates": {
+    "1": 0.9994466833430796,
+    "2": 0.9767501409312517,
+    "3": 0.8603575378364158,
+    "4": 0.4971863888140081
+  },
+  "http_range_responses_logged": 12552,
+  "http_range_payload_bytes_logged": 10712693672,
+  "scl_code_counts": {
+    "0": 7,
+    "2": 12,
+    "3": 27,
+    "4": 1400,
+    "5": 1150,
+    "6": 89,
+    "7": 11,
+    "8": 49,
+    "9": 61,
+    "10": 37,
+    "11": 5
+  },
+  "three_date_sensitivity_by_land_cover": {
+    "Bare or sparse": {
+      "paired_sites": 6,
+      "mean_change": {
+        "red": 0.047685965109195594,
+        "green": 0.046760794559776414,
+        "blue": 0.039920227394865976
+      }
+    },
+    "Built-up": {
+      "paired_sites": 10,
+      "mean_change": {
+        "red": -0.000285206753811462,
+        "green": 0.013554614299492378,
+        "blue": 0.005981413302519904
+      }
+    },
+    "Cropland": {
+      "paired_sites": 21,
+      "mean_change": {
+        "red": 0.05645739112985097,
+        "green": 0.028539007634798243,
+        "blue": 0.022688547365448085
+      }
+    },
+    "Grassland": {
+      "paired_sites": 95,
+      "mean_change": {
+        "red": 0.05199098104373872,
+        "green": 0.01925140202602893,
+        "blue": 0.01870687055859596
+      }
+    },
+    "Herbaceous wetland": {
+      "paired_sites": 1,
+      "mean_change": {
+        "red": 0.021699999999999997,
+        "green": 0.02550000000000001,
+        "blue": 0.0238
+      }
+    },
+    "Permanent water": {
+      "paired_sites": 2,
+      "mean_change": {
+        "red": -0.001610487171738233,
+        "green": -0.0056414987020633614,
+        "blue": -0.007677753818257631
+      }
+    },
+    "Shrubland": {
+      "paired_sites": 39,
+      "mean_change": {
+        "red": 0.032503488996640656,
+        "green": 0.01688196859261511,
+        "blue": 0.015813912448842657
+      }
+    },
+    "Tree cover": {
+      "paired_sites": 132,
+      "mean_change": {
+        "red": 0.007938381627005539,
+        "green": -0.0029358250289298897,
+        "blue": 0.0005252690303261679
+      }
+    }
+  }
+}
