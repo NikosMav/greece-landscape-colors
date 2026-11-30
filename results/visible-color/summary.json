@@ -1,0 +1,670 @@
+{
+  "wavelength_range_nm": [
+    400,
+    720
+  ],
+  "random_seed": 2026,
+  "spectra_per_scene": 512,
+  "sample_counts": {
+    "hsi_1": {
+      "site": "Brufe",
+      "valid_pixels": 77269,
+      "total_pixels": 82250
+    },
+    "hsi_4": {
+      "site": "Pine Trees",
+      "valid_pixels": 82250,
+      "total_pixels": 82250
+    },
+    "hsi_8": {
+      "site": "Gualtar",
+      "valid_pixels": 82234,
+      "total_pixels": 82250
+    },
+    "hsi_11": {
+      "site": "Sameiro",
+      "valid_pixels": 81065,
+      "total_pixels": 81921
+    },
+    "hsi_14": {
+      "site": "Vila Verde",
+      "valid_pixels": 82250,
+      "total_pixels": 82250
+    },
+    "hsi_17": {
+      "site": "Gualtar",
+      "valid_pixels": 81942,
+      "total_pixels": 82250
+    },
+    "hsi_21": {
+      "site": "Tibães",
+      "valid_pixels": 78851,
+      "total_pixels": 81921
+    },
+    "hsi_24": {
+      "site": "Nogueiró",
+      "valid_pixels": 80209,
+      "total_pixels": 81921
+    },
+    "hsi_27": {
+      "site": "Sameiro",
+      "valid_pixels": 73591,
+      "total_pixels": 81921
+    },
+    "hsi_30": {
+      "site": "Braga",
+      "valid_pixels": 81916,
+      "total_pixels": 81921
+    },
+    "hsi_34": {
+      "site": "Ribeira",
+      "valid_pixels": 79193,
+      "total_pixels": 82170
+    },
+    "hsi_37": {
+      "site": "Ruivães",
+      "valid_pixels": 79129,
+      "total_pixels": 81921
+    },
+    "hsi_40": {
+      "site": "Ruivães",
+      "valid_pixels": 81577,
+      "total_pixels": 81921
+    },
+    "hsi_43": {
+      "site": "Sameiro",
+      "valid_pixels": 81921,
+      "total_pixels": 81921
+    },
+    "hsi_47": {
+      "site": "Bom Jesus",
+      "valid_pixels": 81416,
+      "total_pixels": 82500
+    },
+    "hsi_50": {
+      "site": "Tenões",
+      "valid_pixels": 79030,
+      "total_pixels": 83081
+    }
+  },
+  "cie_integral_fraction_within_range": {
+    "X": 0.99895767,
+    "Y": 0.99988639,
+    "Z": 0.99681343
+  },
+  "platforms": {
+    "S2A": {
+      "response_integral_fraction_within_range": {
+        "B4": 1.0,
+        "B3": 1.0,
+        "B2": 1.0
+      },
+      "pooled": {
+        "linear_srgb": {
+          "count": 8192,
+          "median_delta_e00": 5.1198,
+          "p90_delta_e00": 10.6681
+        },
+        "fitted_xyz": {
+          "count": 8192,
+          "median_delta_e00": 2.9477,
+          "p90_delta_e00": 6.5645
+        }
+      },
+      "held_out_sites": {
+        "Bom Jesus": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 11.763,
+            "p90_delta_e00": 13.4543
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 2.9811,
+            "p90_delta_e00": 6.3905
+          }
+        },
+        "Braga": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 2.2328,
+            "p90_delta_e00": 8.9696
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 2.0598,
+            "p90_delta_e00": 5.4197
+          }
+        },
+        "Brufe": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 3.5327,
+            "p90_delta_e00": 5.4191
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 3.1764,
+            "p90_delta_e00": 5.1638
+          }
+        },
+        "Gualtar": {
+          "linear_srgb": {
+            "count": 1024,
+            "median_delta_e00": 3.5398,
+            "p90_delta_e00": 5.5407
+          },
+          "fitted_xyz": {
+            "count": 1024,
+            "median_delta_e00": 2.5174,
+            "p90_delta_e00": 5.2473
+          }
+        },
+        "Nogueiró": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 5.7243,
+            "p90_delta_e00": 7.502
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 5.8557,
+            "p90_delta_e00": 8.0053
+          }
+        },
+        "Pine Trees": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 5.445,
+            "p90_delta_e00": 7.6157
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 1.2653,
+            "p90_delta_e00": 2.1896
+          }
+        },
+        "Ribeira": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 4.4644,
+            "p90_delta_e00": 10.0731
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 4.7406,
+            "p90_delta_e00": 7.8079
+          }
+        },
+        "Ruivães": {
+          "linear_srgb": {
+            "count": 1024,
+            "median_delta_e00": 6.4128,
+            "p90_delta_e00": 9.617
+          },
+          "fitted_xyz": {
+            "count": 1024,
+            "median_delta_e00": 3.8195,
+            "p90_delta_e00": 6.5614
+          }
+        },
+        "Sameiro": {
+          "linear_srgb": {
+            "count": 1536,
+            "median_delta_e00": 8.3093,
+            "p90_delta_e00": 12.2489
+          },
+          "fitted_xyz": {
+            "count": 1536,
+            "median_delta_e00": 3.194,
+            "p90_delta_e00": 10.7126
+          }
+        },
+        "Tenões": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 4.6995,
+            "p90_delta_e00": 5.5055
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 3.8455,
+            "p90_delta_e00": 5.5326
+          }
+        },
+        "Tibães": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 3.8623,
+            "p90_delta_e00": 7.8904
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 1.6633,
+            "p90_delta_e00": 2.8999
+          }
+        },
+        "Vila Verde": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 3.4935,
+            "p90_delta_e00": 7.1136
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 1.4482,
+            "p90_delta_e00": 3.4753
+          }
+        }
+      }
+    },
+    "S2B": {
+      "response_integral_fraction_within_range": {
+        "B4": 1.0,
+        "B3": 1.0,
+        "B2": 1.0
+      },
+      "pooled": {
+        "linear_srgb": {
+          "count": 8192,
+          "median_delta_e00": 5.1096,
+          "p90_delta_e00": 10.6164
+        },
+        "fitted_xyz": {
+          "count": 8192,
+          "median_delta_e00": 2.9416,
+          "p90_delta_e00": 6.5465
+        }
+      },
+      "held_out_sites": {
+        "Bom Jesus": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 11.6951,
+            "p90_delta_e00": 13.327
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 2.9504,
+            "p90_delta_e00": 6.2824
+          }
+        },
+        "Braga": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 2.1777,
+            "p90_delta_e00": 8.9473
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 2.0536,
+            "p90_delta_e00": 5.3679
+          }
+        },
+        "Brufe": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 3.4456,
+            "p90_delta_e00": 5.3346
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 3.1833,
+            "p90_delta_e00": 5.1629
+          }
+        },
+        "Gualtar": {
+          "linear_srgb": {
+            "count": 1024,
+            "median_delta_e00": 3.4564,
+            "p90_delta_e00": 5.4623
+          },
+          "fitted_xyz": {
+            "count": 1024,
+            "median_delta_e00": 2.4743,
+            "p90_delta_e00": 5.2136
+          }
+        },
+        "Nogueiró": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 5.7733,
+            "p90_delta_e00": 7.5499
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 5.8571,
+            "p90_delta_e00": 7.9844
+          }
+        },
+        "Pine Trees": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 5.4426,
+            "p90_delta_e00": 7.6166
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 1.2796,
+            "p90_delta_e00": 2.1821
+          }
+        },
+        "Ribeira": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 4.4094,
+            "p90_delta_e00": 9.9373
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 4.6544,
+            "p90_delta_e00": 7.7336
+          }
+        },
+        "Ruivães": {
+          "linear_srgb": {
+            "count": 1024,
+            "median_delta_e00": 6.4466,
+            "p90_delta_e00": 9.6567
+          },
+          "fitted_xyz": {
+            "count": 1024,
+            "median_delta_e00": 3.8318,
+            "p90_delta_e00": 6.5518
+          }
+        },
+        "Sameiro": {
+          "linear_srgb": {
+            "count": 1536,
+            "median_delta_e00": 8.2762,
+            "p90_delta_e00": 12.2214
+          },
+          "fitted_xyz": {
+            "count": 1536,
+            "median_delta_e00": 3.2208,
+            "p90_delta_e00": 11.1458
+          }
+        },
+        "Tenões": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 4.687,
+            "p90_delta_e00": 5.5158
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 3.8342,
+            "p90_delta_e00": 5.4738
+          }
+        },
+        "Tibães": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 3.6985,
+            "p90_delta_e00": 7.7957
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 1.6531,
+            "p90_delta_e00": 2.8197
+          }
+        },
+        "Vila Verde": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 3.4257,
+            "p90_delta_e00": 7.1426
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 1.4239,
+            "p90_delta_e00": 3.467
+          }
+        }
+      }
+    },
+    "S2C": {
+      "response_integral_fraction_within_range": {
+        "B4": 1.0,
+        "B3": 1.0,
+        "B2": 1.0
+      },
+      "pooled": {
+        "linear_srgb": {
+          "count": 8192,
+          "median_delta_e00": 4.9588,
+          "p90_delta_e00": 10.3109
+        },
+        "fitted_xyz": {
+          "count": 8192,
+          "median_delta_e00": 2.883,
+          "p90_delta_e00": 6.3981
+        }
+      },
+      "held_out_sites": {
+        "Bom Jesus": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 11.3798,
+            "p90_delta_e00": 13.3104
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 2.7998,
+            "p90_delta_e00": 6.0605
+          }
+        },
+        "Braga": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 2.234,
+            "p90_delta_e00": 8.7339
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 2.0426,
+            "p90_delta_e00": 5.3636
+          }
+        },
+        "Brufe": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 3.6261,
+            "p90_delta_e00": 5.4969
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 2.9504,
+            "p90_delta_e00": 4.8104
+          }
+        },
+        "Gualtar": {
+          "linear_srgb": {
+            "count": 1024,
+            "median_delta_e00": 3.4999,
+            "p90_delta_e00": 5.6339
+          },
+          "fitted_xyz": {
+            "count": 1024,
+            "median_delta_e00": 2.5234,
+            "p90_delta_e00": 5.1516
+          }
+        },
+        "Nogueiró": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 5.4796,
+            "p90_delta_e00": 7.2932
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 5.6616,
+            "p90_delta_e00": 7.7326
+          }
+        },
+        "Pine Trees": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 5.3088,
+            "p90_delta_e00": 7.4705
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 1.2024,
+            "p90_delta_e00": 2.1175
+          }
+        },
+        "Ribeira": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 4.3895,
+            "p90_delta_e00": 10.0836
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 4.655,
+            "p90_delta_e00": 7.784
+          }
+        },
+        "Ruivães": {
+          "linear_srgb": {
+            "count": 1024,
+            "median_delta_e00": 6.1476,
+            "p90_delta_e00": 9.1231
+          },
+          "fitted_xyz": {
+            "count": 1024,
+            "median_delta_e00": 3.9015,
+            "p90_delta_e00": 6.4328
+          }
+        },
+        "Sameiro": {
+          "linear_srgb": {
+            "count": 1536,
+            "median_delta_e00": 8.1677,
+            "p90_delta_e00": 11.9259
+          },
+          "fitted_xyz": {
+            "count": 1536,
+            "median_delta_e00": 3.135,
+            "p90_delta_e00": 10.4561
+          }
+        },
+        "Tenões": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 4.2928,
+            "p90_delta_e00": 5.1691
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 3.5764,
+            "p90_delta_e00": 5.2139
+          }
+        },
+        "Tibães": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 3.8125,
+            "p90_delta_e00": 7.854
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 1.6775,
+            "p90_delta_e00": 2.9116
+          }
+        },
+        "Vila Verde": {
+          "linear_srgb": {
+            "count": 512,
+            "median_delta_e00": 3.4421,
+            "p90_delta_e00": 6.8054
+          },
+          "fitted_xyz": {
+            "count": 512,
+            "median_delta_e00": 1.4461,
+            "p90_delta_e00": 3.4615
+          }
+        }
+      }
+    }
+  },
+  "input_files": {
+    "srf-v4.xlsx": {
+      "url": "https://sentiwiki.copernicus.eu/__attachments/a_ece6183b6698587e7ecd9804974bece3d82e39e151aa5aeca9d8fd95e1f1558c/COPE-GSEG-EOPG-TN-15-0007%20-%20Sentinel-2%20Spectral%20Response%20Functions%202024%20-%204.0.xlsx?cb=05a866b9653a4d2bc442df394ea6cc7a",
+      "md5": "05a866b9653a4d2bc442df394ea6cc7a"
+    },
+    "cmf.csv": {
+      "url": "https://files.cie.co.at/Publications-datasets/CIE_xyz_1931_2deg.csv",
+      "md5": "17cca777db64b17170f06f67ce9d3ab7"
+    },
+    "d65.csv": {
+      "url": "https://files.cie.co.at/Publications-datasets/CIE_std_illum_D65.csv",
+      "md5": "03d4eb9b837c60671627c946fb534deb"
+    },
+    "hsi_1.zip": {
+      "url": "https://ndownloader.figshare.com/files/31451251",
+      "md5": "c057a0daadb4c3f4813e2d3151a81419"
+    },
+    "hsi_4.zip": {
+      "url": "https://ndownloader.figshare.com/files/31451260",
+      "md5": "e26cd4e54b5808b66e161e79d75dbe0b"
+    },
+    "hsi_8.zip": {
+      "url": "https://ndownloader.figshare.com/files/31451272",
+      "md5": "67d3b1b683b087fe2134f3b444b448a5"
+    },
+    "hsi_11.zip": {
+      "url": "https://ndownloader.figshare.com/files/31451281",
+      "md5": "74fb44469cfa03c036f45a50ac8a9f40"
+    },
+    "hsi_14.zip": {
+      "url": "https://ndownloader.figshare.com/files/31451290",
+      "md5": "44fc83066c0251b6d2eaca9357b62ea8"
+    },
+    "hsi_17.zip": {
+      "url": "https://ndownloader.figshare.com/files/31451299",
+      "md5": "98ce0e146261d42f069755e2092f918f"
+    },
+    "hsi_21.zip": {
+      "url": "https://ndownloader.figshare.com/files/31451311",
+      "md5": "7ea0ff86685ebb832f5ffbc91eeab70c"
+    },
+    "hsi_24.zip": {
+      "url": "https://ndownloader.figshare.com/files/31451320",
+      "md5": "b252cfc943f9a787160945ecbfdef6ad"
+    },
+    "hsi_27.zip": {
+      "url": "https://ndownloader.figshare.com/files/31451329",
+      "md5": "5861d8f029c65b93c61ed9adeb76d426"
+    },
+    "hsi_30.zip": {
+      "url": "https://ndownloader.figshare.com/files/31451338",
+      "md5": "8e60b2efdc59aaa6f28d992b20a78ca1"
+    },
+    "hsi_34.zip": {
+      "url": "https://ndownloader.figshare.com/files/31451350",
+      "md5": "e1bec8af9c5d6e7d3cb641c3bae6c9c4"
+    },
+    "hsi_37.zip": {
+      "url": "https://ndownloader.figshare.com/files/31451359",
+      "md5": "a949f4786510ddc266939f6cc1751f8c"
+    },
+    "hsi_40.zip": {
+      "url": "https://ndownloader.figshare.com/files/31451368",
+      "md5": "995659ee5dd876528f7e7b53183501d6"
+    },
+    "hsi_43.zip": {
+      "url": "https://ndownloader.figshare.com/files/31451377",
+      "md5": "80c77d6e0a49002a961926207829626c"
+    },
+    "hsi_47.zip": {
+      "url": "https://ndownloader.figshare.com/files/31451389",
+      "md5": "7fa645a362eb0655a247ba3acc025b06"
+    },
+    "hsi_50.zip": {
+      "url": "https://ndownloader.figshare.com/files/31451398",
+      "md5": "bd9830baca59bb0275a8abed9b22393b"
+    }
+  }
+}
