@@ -33,6 +33,8 @@ The comparison retained **335 of 356 locations**, representing **96.8% of the sa
 
 The [first color benchmark](results/visible-color/README.md) tested how accurately Sentinel‑2’s three visible bands can recover CIE daylight colors from outdoor reference spectra. A fitted conversion reduced median error to about **2.9 ΔE00**, with larger errors on some held-out locations. This quantifies one source of uncertainty ahead of a textile comparison.
 
+The [Greek soil benchmark](results/visible-color/soil-transfer.md) compares that model with a published Sentinel‑2 color conversion on **928 independent lab spectra from Greece**. For simulated Sentinel‑2A, the published conversion had the lowest median error on Greek soils (**0.76 ΔE00**), while the Portugal-fitted model had the lowest 90th-percentile error (**1.72 ΔE00**).
+
 The Greek Lizard comparison is pending. It requires measured swatches from a documented garment and field validation against visible-color measurements of Greek landscapes. The comparison would describe visible color overlap at the landscape scale. Concealment effectiveness is outside the scope of the study.
 
 ## Reproduce the analysis

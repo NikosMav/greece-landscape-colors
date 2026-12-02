@@ -12,6 +12,8 @@ The landscape analysis uses visible-band reflectance. A photograph of a textile 
 
 Errors use CIEDE2000 (ΔE00), with smaller values meaning closer colors under the reference conditions. The fit lowered the median error at 10 of 12 held-out location groups on each platform. The errors were higher for two groups, Nogueiró and Ribeira, than with direct sRGB. The three platforms use the same reference spectra, so they do not provide independent field tests.
 
+The [Greek soil follow-up](soil-transfer.md) adds a published three-band conversion and tests transfer on 928 independent Greek soil spectra.
+
 ## How the benchmark works
 
 1. Take 512 spectra from each of 16 evenly spaced scene IDs in version 3 of *Fifty hyperspectral reflectance images of outdoor scenes*. Sample without replacement from spectra within the interval [0, 1] and exclude all-zero pixels. The 8,192 sampled spectra span 12 location groups in Portugal, including related views grouped by the published scene key.

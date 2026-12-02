@@ -142,19 +142,33 @@ def sensor_weights(cache):
         workbook.close()
 
 
-def score(features, reference_xyz, sites, white):
+def fit_xyz(features, reference_xyz):
+    matrix, _, rank, _ = np.linalg.lstsq(features, reference_xyz, rcond=None)
+    if rank < features.shape[1]:
+        raise ValueError("Rank-deficient training spectra")
+    return matrix
+
+
+def predict_held_out(features, reference_xyz, sites):
     predicted = np.empty_like(reference_xyz)
     for site in sorted(set(sites)):
         test = sites == site
-        matrix, _, rank, _ = np.linalg.lstsq(features[~test], reference_xyz[~test], rcond=None)
-        if rank < features.shape[1]:
-            raise ValueError(f"Rank-deficient training spectra while holding out {site}")
-        predicted[test] = features[test] @ matrix
-    baseline = features @ colour.RGB_COLOURSPACES["sRGB"].matrix_RGB_to_XYZ.T
+        predicted[test] = features[test] @ fit_xyz(features[~test], reference_xyz[~test])
+    return predicted
+
+
+def color_errors(predictions, reference_xyz, white):
     white_xy = colour.XYZ_to_xy(white)
     target_lab = colour.XYZ_to_Lab(reference_xyz, white_xy)
     return {method: colour.delta_E(colour.XYZ_to_Lab(xyz, white_xy), target_lab, method="CIE 2000")
-            for method, xyz in (("linear_srgb", baseline), ("fitted_xyz", predicted))}
+            for method, xyz in predictions.items()}
+
+
+def score(features, reference_xyz, sites, white):
+    return color_errors({
+        "linear_srgb": features @ colour.RGB_COLOURSPACES["sRGB"].matrix_RGB_to_XYZ.T,
+        "fitted_xyz": predict_held_out(features, reference_xyz, sites),
+    }, reference_xyz, white)
 
 
 def stats(errors):
