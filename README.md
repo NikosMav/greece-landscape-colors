@@ -37,7 +37,7 @@ The [first color benchmark](results/visible-color/README.md) tested how accurate
 
 The [Greek soil benchmark](results/visible-color/soil-transfer.md) compares that model with a published Sentinel‑2 color conversion on **928 independent lab spectra from Greece**. With all three conversions normalized to the same neutral white, the adapted Sovdat conversion had the lowest median (**0.76 ΔE00**) and 90th-percentile error (**2.32 ΔE00**) on simulated Sentinel‑2A soil measurements. The 90th-percentile ranking changed when the Portugal fit was unconstrained.
 
-The Greek Lizard comparison is pending. It requires measured swatches from a documented garment and field validation against visible-color measurements of Greek landscapes. The comparison would describe visible color overlap at the landscape scale. Concealment effectiveness is outside the scope of the study.
+The [national mean and textile comparison](results/visible-color/national-mean.md) uses the published woodland rip-stop No. 225 specification. The estimated landscape mean falls within the three prescribed colors’ ranges on each Lab axis separately. This result describes one average across 335 sites and two seasonal windows in each of two years. Actual garments and field colors still need independent measurement.
 
 ## Reproduce the analysis
 
