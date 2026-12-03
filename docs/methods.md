@@ -24,7 +24,7 @@ The scene manifests record Sentinel-2 processing baselines 05.11 in 2025 and 05.
 
 Point sampling covers the country at a coarse geographic scale. Mixed pixels, terrain shadow, viewing and illumination geometry, atmospheric residuals, and changes since the 2021 land-cover map can influence the measurements. Area weights represent the sampled land and do not adjust for cloud-related missingness. Some land-cover classes also have few paired locations.
 
-The initial motivation was to compare Greek landscapes with a documented Greek Lizard textile palette. The current study measures visible-band landscape reflectance. A future national-scale color illustration would need calibrated fabric swatches and a validated conversion from Sentinel-2 bands into a common color space.
+The [national comparison](../results/visible-color/national-mean.md) converts the pooled visible-band estimate to daylight CIELAB and checks each coordinate against the three production targets for woodland rip-stop No. 225. The [Greek soil benchmark](../results/visible-color/soil-transfer.md) quantifies conversion error on laboratory spectra. Independent ground measurements at satellite overpass times would be needed to estimate the full error on Greek landscape pixels.
 
 ### What would answer the original question?
 
