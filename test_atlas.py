@@ -5,10 +5,20 @@ from shapely.geometry import box, mapping
 
 from atlas import choose_candidates, join_seasons, sample_sites
 from compare_years import common_sites, compare_group
+from seasonal_sensitivity import median_changes
 from sources import bins, decode_rgb, representative
 
 
 class AtlasChecks(unittest.TestCase):
+    def test_time_matching_requires_common_bins_in_each_season(self):
+        spring = {0: [1, 1, 1], 1: [2, 2, 2], 2: [9, 9, 9]}
+        first = {("x", "spring"): spring, ("x", "summer"): {1: [3]*3, 2: [5]*3}}
+        second = {("x", "spring"): {0: [1]*3, 1: [2]*3}, ("x", "summer"): {1: [4]*3, 2: [6]*3}}
+        self.assertEqual(median_changes("x", [first, second], True).tolist(), [[2.5]*3, [3.5]*3])
+        second["x", "summer"] = {0: [4]*3, 1: [6]*3}
+        self.assertIsNone(median_changes("x", [first, second], True))
+        self.assertIsNotNone(median_changes("x", [first, second], False))
+
     def test_bins_cover_each_day_once(self):
         first, last = date(2025, 4, 1), date(2025, 5, 31)
         windows = bins(first, last, 4)

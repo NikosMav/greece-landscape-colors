@@ -34,13 +34,13 @@ def group_summary(rows, seed):
     return {**summary, **summarize_changes(eligible, changes, seed)}
 
 
-def summarize_changes(sites, changes, seed):
+def summarize_changes(sites, changes, seed, block_width=2):
     """Estimate weighted band changes and resample adjacent spatial blocks."""
     block_totals = defaultdict(lambda: np.zeros(4))
     for row, change in zip(sites, changes, strict=True):
         col, line = map(int, row["block"].split("_"))
         weight = row["weight_km2"]
-        block_totals[col // 2, line // 2] += weight * np.array([1, *change])
+        block_totals[col // block_width, line // block_width] += weight * np.array([1, *change])
     totals = np.array([block_totals[key] for key in sorted(block_totals)])
     combined = totals.sum(axis=0)
     summary = {"mean_change": dict(zip(RGB, (combined[1:] / combined[0]).tolist())),

@@ -149,11 +149,14 @@ def fit_xyz(features, reference_xyz):
     return matrix
 
 
-def predict_held_out(features, reference_xyz, sites):
+def predict_held_out(features, reference_xyz, sites, white=None):
     predicted = np.empty_like(reference_xyz)
     for site in sorted(set(sites)):
         test = sites == site
-        predicted[test] = features[test] @ fit_xyz(features[~test], reference_xyz[~test])
+        matrix = fit_xyz(features[~test], reference_xyz[~test])
+        if white is not None:
+            matrix = matrix * (white / matrix.sum(axis=0))
+        predicted[test] = features[test] @ matrix
     return predicted
 
 

@@ -2,7 +2,7 @@
 
 The two runs sampled the same 356 locations in Greece. The primary comparison uses the subset with at least two usable Sentinel-2 dates in each April–May and July–August window in both years.
 
-| Coverage | Locations | Share of sampled land area |
+| Coverage | Locations | Share of total sample weight |
 | --- | ---: | ---: |
 | 2025 considered separately | 337 | 97.7% |
 | 2026 considered separately | 340 | 98.8% |
@@ -30,6 +30,8 @@ All values are area-weighted means in reflectance percentage points. The annual 
 | Shrubland | 44 | +3.11 | +2.53 | -0.58 | [-1.37, +0.22] |
 | Cropland | 22 | +5.42 | +0.14 | -5.28 | [-10.24, -1.52] |
 | Built-up | 11 | -0.85 | +0.79 | +1.64 | [+0.72, +2.06] |
+
+[Sensitivity to acquisition timing, seasonal summary, water labels and spatial block size](sensitivity.md)
 
 ## Reading the comparison
 

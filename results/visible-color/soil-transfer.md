@@ -15,6 +15,17 @@ CIEDE2000 color differences (ΔE00) for the simulated Sentinel‑2A bands. Lower
 
 The Portugal-fitted model gives the lowest median and 90th-percentile errors on the Portuguese scenes. On the Greek soils, the published mapping gives the lowest median and the Portugal-fitted model gives the lowest 90th percentile. The same rankings hold for the simulated Sentinel‑2B and 2C bands. The [machine-readable results](soil-transfer.json) include all three platforms, scores by Portuguese location, and the input checksums.
 
+## Does the choice of white normalization change the ranking?
+
+The original comparison above adapts the published Sovdat matrix to the benchmark white while allowing the Portugal fit to choose its own white response. All errors are scored against the same D65 reference. As a sensitivity check, we also rescaled each XYZ output of **every** conversion so that a spectrally flat unit reflector maps to the benchmark white. For the Portuguese folds this uses each training fold’s matrix. The normalization uses no soil measurements.
+
+| Sentinel-2A, all methods white-normalized | Direct linear sRGB | Sovdat ASTER | Portugal-fitted XYZ |
+| --- | ---: | ---: | ---: |
+| Portugal outdoor median / 90th percentile | 5.14 / 10.67 | 4.05 / 9.61 | **3.00 / 5.99** |
+| Greek soil median / 90th percentile | 2.63 / 3.21 | **0.76 / 2.32** | 2.62 / 3.04 |
+
+The adapted Sovdat mapping retains the lowest typical error on soils in both comparisons. The upper-tail ranking on soils **reverses** when all methods preserve the neutral reference. This happens on all three platforms. The original 1.72 figure describes the unconstrained Sentinel-2A fit. It gives no general advantage on the hardest soil samples. The 90th percentile also describes a distribution and can refer to different specimens for different models.
+
 ## Method
 
 1. Reuse the same 8,192 outdoor spectra and 12 location folds as the first benchmark. Fit a separate three-band-to-XYZ linear model for each platform and each held-out outdoor location. For the Greek test, fit on all Portuguese spectra once per platform.

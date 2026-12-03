@@ -70,7 +70,7 @@ def sovdat_matrix(white):
     return mapping * (white / mapping.sum(axis=0))
 
 
-def summarize(features, reference_xyz, fit, white, sites=None):
+def summarize(features, reference_xyz, fit, neutral_fit, white, sites=None):
     predictions = {
         "linear_srgb": features @ colour.RGB_COLOURSPACES["sRGB"].matrix_RGB_to_XYZ.T,
         "sovdat_aster_white_normalized": features @ sovdat_matrix(white),
@@ -78,6 +78,15 @@ def summarize(features, reference_xyz, fit, white, sites=None):
     }
     errors = color_errors(predictions, reference_xyz, white)
     result = {"pooled": {method: stats(values) for method, values in errors.items()}}
+    direct = colour.RGB_COLOURSPACES["sRGB"].matrix_RGB_to_XYZ.T
+    shared_white = {
+        **predictions,
+        "linear_srgb": features @ (direct * (white / direct.sum(axis=0))),
+        "fitted_xyz": neutral_fit,
+    }
+    result["all_methods_white_normalized"] = {
+        name: stats(values) for name, values in color_errors(shared_white, reference_xyz, white).items()
+    }
     if sites is not None:
         result["held_out_sites"] = {
             site: {method: stats(values[sites == site]) for method, values in errors.items()}
@@ -108,9 +117,13 @@ def run(cache, output):
         platforms[camera] = {
             "portuguese_outdoor": summarize(
                 outdoor_bands, outdoor_xyz,
-                predict_held_out(outdoor_bands, outdoor_xyz, sites), white, sites,
+                predict_held_out(outdoor_bands, outdoor_xyz, sites),
+                predict_held_out(outdoor_bands, outdoor_xyz, sites, white), white, sites,
             ),
-            "greek_lab_soils": summarize(soil_bands, soil_xyz, soil_bands @ soil_fit, white),
+            "greek_lab_soils": summarize(
+                soil_bands, soil_xyz, soil_bands @ soil_fit,
+                soil_bands @ (soil_fit * (white / soil_fit.sum(axis=0))), white,
+            ),
             "portugal_fit_band_to_xyz": soil_fit.tolist(),
         }
     result = {

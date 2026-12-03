@@ -26,9 +26,15 @@ Point sampling covers the country at a coarse geographic scale. Mixed pixels, te
 
 The initial motivation was to compare Greek landscapes with a documented Greek Lizard textile palette. The current study measures visible-band landscape reflectance. A future national-scale color illustration would need calibrated fabric swatches and a validated conversion from Sentinel-2 bands into a common color space.
 
+### What would answer the original question?
+
+A defensible descriptive comparison would identify the garment, its production period, condition, and measurement uncertainty. One dated specimen can support a statement about that specimen. A statement about a nationwide pattern across decades requires evidence about variation among garments and print runs. Source photographs without a color reference leave illumination, white balance and editing confounded with the fabric color.
+
+Satellite and textile colors would also need a common measurement reference and independent validation of Greek terrain colors against actual overpasses. The difference in spatial scale persists even with good calibration: a satellite pixel averages a footprint seen from above, whereas an observer on the ground sees local surfaces at a different angle. Palette overlap alone answers a descriptive color question. It provides no evidence about how the uniform colors were chosen or their performance in use.
+
 ## Next validation
 
-1. Test sensitivity to timing, the shadow mask, the size of spatial bootstrap blocks, and alternate land-cover labels.
+1. The [national robustness checks](../results/2025-2026/sensitivity.md) cover timing, temporal aggregation, removal of points labelled water, and bootstrap block size. Residual shadow effects and independent land-cover labels remain untested.
 2. Benchmark source-block-aligned sampling before increasing the sample density.
 
 ## Data sources
