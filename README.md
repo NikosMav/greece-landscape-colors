@@ -4,12 +4,11 @@ A week on Lesvos prompted a question about a familiar uniform. How closely do it
 
 [Ελληνική περίληψη](docs/summary-el.md) · [National color comparison](results/visible-color/national-mean.md) · [Sources and photo credits](docs/sources.md)
 
-| Where the question started | The uniform in use |
-|:---:|:---:|
-| [![Landscape on the island of Lesvos](https://upload.wikimedia.org/wikipedia/commons/3/3c/Landscape_lesbos.jpg)](https://commons.wikimedia.org/wiki/File:Landscape_lesbos.jpg) | [![Greek soldiers of the 71st Airmobile Brigade in 2007](https://upload.wikimedia.org/wikipedia/commons/c/c1/71st_Airmobile_Brigade.jpg)](https://commons.wikimedia.org/wiki/File:71st_Airmobile_Brigade.jpg) |
-| Lesvos · Henryk Kotowski · [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) | Hellenic Army, 2007 · Marcinberet · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+[![Terra satellite view of tan valleys, dark green mountains and the islands of the Aegean](docs/images/greece-terra-modis.jpg)](https://science.nasa.gov/earth/earth-observatory/greece-4778/)
 
-**The answer at national scale is limited.** The estimated landscape average falls between the lightest and darkest of the three fabric targets. It also falls between their extremes on each of the two color axes. A single average can pass all three checks even if few individual landscapes resemble a printed shade. The study therefore leaves the frequency of a match and the uniform’s effectiveness unresolved. The photographs above illustrate the question. All numerical comparisons use satellite observations and the fabric specification. [Calculation and assumptions](results/visible-color/national-mean.md)
+*Greece from Terra on 19 August 2004. True-color MODIS image by Jeff Schmaltz, NASA GSFC. This crop shows the landscape that motivated the question. The measurements below come from Sentinel-2 in 2025–2026.* [Full NASA image](https://science.nasa.gov/earth/earth-observatory/greece-4778/)
+
+**The answer at national scale is limited.** The estimated landscape average falls between the lightest and darkest of the three fabric targets. It also falls between their extremes on each of the two color axes. A single average can pass all three checks even if few individual landscapes resemble a printed shade. The study therefore leaves the frequency of a match and the uniform’s effectiveness unresolved. All numerical comparisons use satellite observations and the fabric specification. [Calculation and assumptions](results/visible-color/national-mean.md)
 
 ## What changed between spring and summer?
 
@@ -31,7 +30,13 @@ The estimate weights each site by its grid cell’s land area and gives equal we
 
 These percentages describe reflected light. The all-site estimate converts to daylight CIELAB **L* 33.40, a* −0.76, b* +16.29**. A 10 m pixel can contain soil, leaves and shadows. Averaging over the country also removes the information needed to tell how often each surface color occurs. [Land-cover definitions and color conversion](results/visible-color/national-mean.md#which-landscapes-are-represented)
 
+The middle 80% of the weighted site-season estimates spans **22.63–42.82 in L***, with a median of **30.62**. Thirty triplets produced a nonphysical color coordinate. Removing them shifted the lightness of the pooled estimate from **33.40 to 33.55**. [Distribution, conversion check and reproducible figure](results/visible-color/lightness.md)
+
 ## How reliable is the color estimate?
+
+<a href="https://commons.wikimedia.org/wiki/File:71st_Airmobile_Brigade.jpg"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/71st_Airmobile_Brigade.jpg" alt="Greek uniforms in a 2007 photograph of the 71st Airmobile Brigade" width="420"></a>
+
+*Hellenic Army uniforms in 2007, before the 2023 announcement. Photo by Marcinberet, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).*
 
 The Greek Army publishes three daylight color targets for woodland rip-stop No. 225. This gives the comparison a traceable textile reference. Print runs, wear and the later uniform announced in 2023 each raise separate questions about which garment a photograph represents. [Uniform history and primary sources](docs/sources.md#the-uniform)
 

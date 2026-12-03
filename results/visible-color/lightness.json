@@ -1,0 +1,46 @@
+{
+  "sites": 335,
+  "site_seasons": 1340,
+  "negative_input_band": 2,
+  "negative_xyz": 30,
+  "negative_xyz_by_axis": {
+    "X": 0,
+    "Y": 0,
+    "Z": 30
+  },
+  "flagged_site_seasons": 30,
+  "flagged_sites": 25,
+  "flagged_weight_percent": 1.7757752652877488,
+  "all": {
+    "site_seasons": 1340,
+    "lab_of_mean_reflectance": [
+      33.396883072751606,
+      -0.7602774942986612,
+      16.292918664303734
+    ],
+    "mean_lightness": 31.93975085638474,
+    "lightness_percentiles": {
+      "10": 22.63055352288255,
+      "25": 25.564400942616984,
+      "50": 30.61617205426949,
+      "75": 36.863328544632616,
+      "90": 42.81764413124797
+    }
+  },
+  "nonnegative_only": {
+    "site_seasons": 1310,
+    "lab_of_mean_reflectance": [
+      33.55080757678122,
+      -0.6799069030289095,
+      16.104067837826253
+    ],
+    "mean_lightness": 32.11457441641874,
+    "lightness_percentiles": {
+      "10": 22.75306805023844,
+      "25": 25.803016956330957,
+      "50": 30.734335866004905,
+      "75": 36.97267562615821,
+      "90": 42.92934074633225
+    }
+  }
+}

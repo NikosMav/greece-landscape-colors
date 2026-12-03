@@ -22,9 +22,9 @@ The specification answers “which colors were prescribed for this fabric?” Th
 
 ## Photo credits
 
-Both photographs in the [README](../README.md) are displayed from their original Wikimedia Commons files without edits. They were selected for historical and geographic context. Neither photograph was sampled for color.
+The [README](../README.md) pairs a satellite view with a historical uniform photograph. Both images provide context. The numerical analysis uses the archived Sentinel-2 observations and textile specification.
 
 | Photograph | Creator and reuse terms |
 | --- | --- |
-| [*Landscape lesbos.jpg*](https://commons.wikimedia.org/wiki/File:Landscape_lesbos.jpg) | Henryk Kotowski (Kotoviski). The original offers several licenses. This project uses [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). |
+| [*Greece*, NASA Earth Observatory](https://science.nasa.gov/earth/earth-observatory/greece-4778/) | Jeff Schmaltz, MODIS Land Rapid Response Team, NASA GSFC. Terra MODIS, 19 August 2004. Cropped and resized for the cover. |
 | [*71st Airmobile Brigade.jpg*](https://commons.wikimedia.org/wiki/File:71st_Airmobile_Brigade.jpg) | Marcinberet, 12 July 2007. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The date places the photograph before the 2023 announcement. |

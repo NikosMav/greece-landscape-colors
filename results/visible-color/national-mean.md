@@ -12,6 +12,8 @@ The 335 sites with paired observations in both years each contribute four season
 
 We applied the white-normalized Sovdat band-to-XYZ matrix from the [published benchmark](soil-transfer.json) to that mean, then converted XYZ to Lab using the benchmark's truncated D65 white and 1931 2° observer. The resulting landscape mean was **L* 33.40, a* −0.76, b* +16.29**. Applying each of the three published unconstrained Portugal-fit matrices to the same pooled triplet gave L* 33.60–33.62, a* −0.02 to +0.01 and b* +12.45 to +13.05. All four estimates fall between the Table I extrema on each axis. These are conversion sensitivity checks on the same observations.
 
+The [lightness distribution and conversion check](lightness.md) compare this pooled estimate with individual site-seasons and quantify the effect of excluding physically implausible triplets.
+
 ## Which landscapes are represented?
 
 The national sample includes built surfaces. In the 335 matched sites, 11 points carry WorldCover class 50, accounting for 2.33% of the retained grid-cell weight. This class includes buildings, roads and other infrastructure. It is a pixel label from 2021 and cannot identify every point inside city boundaries.
