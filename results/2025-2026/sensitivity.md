@@ -12,6 +12,21 @@ We recomputed the estimates from the archived observations using the component-w
 | Band medians, all available bins at the 320 retained sites | 320 | 90.28% | +2.60 | +1.73 |
 | Band medians, common bins at the same 320 sites | 320 | 90.28% | +2.56 | +1.69 |
 
+## Does the two-date tie change the result?
+
+With exactly two usable dates, the nearest-to-median rule has no unique answer. This affected 45 of the 1,340 site-seasons at the 335 retained sites (32 in 2025 and 13 in 2026). The published samples resolved those ties by floating-point rounding, which picked the earlier date 27 times and the later date 21 times across all paired sites. Sampling code now resolves ties to the earliest observation. The archived samples are unchanged, so we recomputed the estimates under three fixed rules.
+
+| Two-date rule | Summer minus spring 2025 (pp) | Summer minus spring 2026 (pp) | 2026 minus 2025 contrast (pp) | 95% block interval, 60 km |
+| --- | ---: | ---: | ---: | ---: |
+| Published samples | +2.51 | +1.63 | −0.89 | [−1.71, −0.17] |
+| Earlier date | +2.53 | +1.62 | −0.91 | [−1.77, −0.17] |
+| Later date | +2.59 | +1.86 | −0.73 | [−1.38, −0.11] |
+| Mean of both dates | +2.56 | +1.74 | −0.82 | [−1.50, −0.19] |
+
+The 2026 seasonal increase ranges from 1.62 to 1.86 points depending on the rule, so its second decimal should not be read as precise. Under every rule the 2026 seasonal increase stays smaller than the 2025 increase and the interval for the contrast excludes zero.
+
+## Other checks
+
 At the same 320 sites, matching the timing changes each annual estimate by about 0.04 percentage points. For the published method, changing the bootstrap block width from 30 to 60 to 90 km gave exploratory intervals of [−1.74, −0.16], [−1.71, −0.17] and [−1.74, −0.13] pp for the 2026-minus-2025 red-band contrast. These checks use the same observations. Persistent cloud, the choice of one candidate scene in each bin, and residual atmospheric or terrain effects could bias every row.
 
 ## What the sample supports

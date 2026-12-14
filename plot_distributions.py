@@ -1,17 +1,17 @@
 """Plot area-weighted visible-band distributions from a completed seasonal run."""
 
 import argparse
-from collections import Counter
 import json
+from collections import Counter
 from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.ticker import MultipleLocator, PercentFormatter
 import numpy as np
 import pyarrow.parquet as pq
+from matplotlib.ticker import MultipleLocator, PercentFormatter
 
 from report import RGB
 
@@ -79,8 +79,8 @@ def plot_distributions(run_dir):
     fig.legend(handles, labels, loc="upper right", bbox_to_anchor=(.98, .94), ncols=2,
                frameon=False, fontsize=9)
     fig.supxlabel("Surface reflectance (%)", y=.065, fontsize=10)
-    fig.text(.04, .022, "Vertical axis shows cumulative share of sampled land area · Sentinel-2 L2A · ESA WorldCover 2021",
-             fontsize=8, color="#4a4943")
+    fig.text(.04, .022, "Vertical axis shows cumulative share of sampled land area · "
+             "Sentinel-2 L2A · ESA WorldCover 2021", fontsize=8, color="#4a4943")
     fig.savefig(run_dir / "seasonal_distributions.png", dpi=170)
     plt.close(fig)
 

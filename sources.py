@@ -154,10 +154,16 @@ def observe(item, sites):
 
 
 def representative(observations):
-    """Return a real observation nearest the component-wise seasonal center."""
+    """Return a real observation nearest the component-wise seasonal center.
+
+    Observations must be in chronological order. Distances within floating-point
+    rounding count as ties and resolve to the earliest observation. Two dates are
+    always tied because both lie equally far from their midpoint.
+    """
     if not observations:
         return None
     array = np.array([[row[band] for band in RGB] for row in observations])
     center = np.median(array, axis=0)
-    closest = np.argmin(np.sum((array - center) ** 2, axis=1))
-    return observations[int(closest)]
+    distance = np.sum((array - center) ** 2, axis=1)
+    tied = np.isclose(distance, distance.min(), rtol=1e-9, atol=1e-15)
+    return observations[int(np.flatnonzero(tied)[0])]
