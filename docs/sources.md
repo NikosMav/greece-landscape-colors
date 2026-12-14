@@ -9,7 +9,7 @@
 | [Camopedia, Greece](https://camopedia.org/index.php/Greece) | This collectors’ reference traces Greek adaptations of French Lizard and illustrates variation among prints. | Historical context for treating “Greek Lizard” as a family of prints. |
 | [Joint Forces, *New M24 Greek Lizard Pattern*](https://www.joint-forces.com/kit-camo/84549-new-m24-greek-lizard-pattern-a-brief-glimpse) | A photographic account compares older prints and the newer uniform it calls M24. The author describes a fourth visible tone where printed colors overlap. | A visual description explains why someone might count four tones in a photo. Camera settings, light and image processing affect the colors seen on screen. |
 
-The specification answers “which colors were prescribed for this fabric?” The history of how those numerical values were first chosen remains undocumented in these sources. The national comparison measures neither the frequency of local matches nor the visibility of someone wearing the uniform. [Textile comparison and limits](../results/visible-color/national-mean.md)
+The specification answers “which colors were prescribed for this fabric?” The history of how those numerical values were first chosen remains undocumented in these sources. The national comparison does not measure how often local landscapes match. The [palette analysis](../results/palette-match/README.md) measures that frequency, and the [near-infrared analysis](../results/nir/README.md) uses the NIR limits in Table III. None of these analyses measures how visible someone wearing the uniform would be. [Textile comparison and limits](../results/visible-color/national-mean.md)
 
 ## The landscapes and color science
 
