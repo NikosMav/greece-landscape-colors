@@ -1,0 +1,8 @@
+{
+  "catalogue": "https://earth-search.aws.element84.com/v1",
+  "collection": "sentinel-2-c1-l2a",
+  "band": "B08 (nir)",
+  "site_seasons": 1354,
+  "scenes": 648,
+  "failed_scenes": []
+}
