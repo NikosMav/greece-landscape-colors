@@ -1,0 +1,29 @@
+[project]
+name = "greece-landscape-colors"
+version = "1.1.0"
+description = "A reproducible Sentinel-2 study of Greek landscape colors and the Greek Lizard woodland fabric specification."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Nikos Mavrapidis" }]
+keywords = ["sentinel-2", "remote-sensing", "colorimetry", "cielab", "camouflage", "greece"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+
+[project.urls]
+Repository = "https://github.com/NikosMav/greece-landscape-colors"
+Explorer = "https://nikosmav.github.io/greece-landscape-colors/"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["site"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+# E402: matplotlib selects a headless backend before pyplot is imported.
+# B905: zip() is paired with explicit length checks where lengths can differ.
+ignore = ["E402", "B905"]

@@ -1,14 +1,53 @@
 # Does Greek Lizard share the colors of Greece?
 
-A week on Lesvos prompted a question about a familiar uniform. How closely do its greens and brown resemble the landscapes of Greece? This study follows the same Sentinel-2 sampling locations from spring into summer in 2025 and 2026, then compares their national average with a published Greek woodland fabric standard.
+[![Tests](https://github.com/NikosMav/greece-landscape-colors/actions/workflows/tests.yml/badge.svg)](https://github.com/NikosMav/greece-landscape-colors/actions/workflows/tests.yml) [![Explorer](https://img.shields.io/badge/explorer-live-27766d)](https://nikosmav.github.io/greece-landscape-colors/) [![License: MIT](https://img.shields.io/badge/license-MIT-4a4943)](LICENSE)
 
-[Ελληνική περίληψη](docs/summary-el.md) · [National color comparison](results/visible-color/national-mean.md) · [Sources and photo credits](docs/sources.md)
+A week on Lesvos prompted a question about a familiar uniform. How closely do its greens and brown resemble the landscapes of Greece? This study samples 356 locations across Greece with Sentinel-2 in spring and summer of 2025 and 2026. It converts each observation to a daylight color and compares the results with the numerical targets in the Greek Army's woodland fabric specification.
+
+**[Open the interactive explorer](https://nikosmav.github.io/greece-landscape-colors/)** · [Ελληνική περίληψη](docs/summary-el.md) · [Sources and photo credits](docs/sources.md)
+
+![Modeled daylight color of every sampled site in spring and summer, plotted over a map of Greece](results/palette-match/colors_of_greece.png)
+
+## Findings
+
+1. **Individual landscapes rarely match a fabric shade.** Weighted by land area, the typical site-season lies **9.2 ΔE00** from the nearest of the three prescribed shades (95% interval 8.9–9.5). Only **6%** of the land is within ΔE00 5, an easily visible difference. Just one of 1,340 observations falls within the specification's own production tolerance. [Palette analysis](results/palette-match/README.md)
+2. **Greece is more olive and yellow than the fabric.** Three colors chosen from the observations reach **4.7 ΔE00**. The single pooled national mean color reaches **8.0**, closer than all three fabric shades together. The fabric's deep green is darker, greener and less yellow than almost all of the sampled ground.
+3. **In near-infrared the fabric does fit.** Sentinel-2 B08 reflectance of **71%** of the land lies inside the specification's 780–1000 nm limits. Only **3%** of the land matches in both visible color and NIR. [Near-infrared analysis](results/nir/README.md)
+4. **Summer brightens Greece, and did so by less in 2026.** At 335 matched sites, red reflectance rose 2.51 percentage points from spring to summer in 2025 and 1.63 in 2026. The smaller 2026 rise holds under every timing and tie-breaking check. [Two-year comparison](results/2025-2026/README.md) · [Sensitivity](results/2025-2026/sensitivity.md)
+
+![Fabric, optimal and mean palettes, cumulative color differences and landscape colors in the a*–b* plane](results/palette-match/palette_match.png)
+
+The numbers describe surface color seen from orbit. They say nothing about how well the uniform conceals a person. Pattern, shade proportions, viewing distance and texture are outside the calculation. [Limits of the palette comparison](results/palette-match/README.md#limits)
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[GISCO outline of Greece] --> B[Equal-area 30 km grid<br/>one weighted point per cell]
+    B --> C[Earth Search STAC<br/>Sentinel-2 L2A, 4 bins per season]
+    C --> D[SCL cloud screen<br/>10 m RGB, B08 at each point]
+    B --> E[ESA WorldCover 2021 label]
+    D --> F[Paired spring/summer triplets<br/>2025 and 2026, same sites]
+    F --> G[Band-to-XYZ conversion<br/>benchmarked on reference spectra]
+    G --> H[CIELAB + ΔE00 vs fabric targets<br/>weighted k-medoids palette]
+    F --> I[Seasonal change<br/>spatial block bootstrap]
+    D --> J[NIR vs fabric limits]
+```
+
+| Step | Script | Output |
+| --- | --- | --- |
+| Sample sites, search and read Sentinel-2 | [`atlas.py`](atlas.py), [`sources.py`](sources.py) | [`results/2025`](results/2025/), [`results/2026`](results/2026/) |
+| Compare years at the same sites | [`compare_years.py`](compare_years.py), [`seasonal_sensitivity.py`](seasonal_sensitivity.py) | [`results/2025-2026`](results/2025-2026/) |
+| Benchmark the color conversion on reference spectra | [`validate_visible_color.py`](validate_visible_color.py), [`compare_visible_color.py`](compare_visible_color.py) | [`results/visible-color`](results/visible-color/) |
+| Score every observation against the fabric | [`palette_match.py`](palette_match.py), [`landscape_lightness.py`](landscape_lightness.py) | [`results/palette-match`](results/palette-match/) |
+| Read and compare near-infrared | [`fetch_nir.py`](fetch_nir.py), [`nir_match.py`](nir_match.py) | [`results/nir`](results/nir/) |
+| Interactive explorer | [`site/`](site/) | [GitHub Pages](https://nikosmav.github.io/greece-landscape-colors/) |
+
+The analysis results can be recomputed offline from the bundled Parquet samples. CI runs this on Python 3.11–3.13: it rebuilds the two-year comparison, the national color, the palette scores and the near-infrared summary, then checks them against the published files. Sampling Sentinel-2 again and rerunning the spectral benchmarks need network access to the original sources.
 
 [![Terra satellite view of tan valleys, dark green mountains and the islands of the Aegean](docs/images/greece-terra-modis.jpg)](https://science.nasa.gov/earth/earth-observatory/greece-4778/)
 
-*Greece from Terra on 19 August 2004. True-color MODIS image by Jeff Schmaltz, NASA GSFC. This crop shows the landscape that motivated the question. The measurements below come from Sentinel-2 in 2025–2026.* [Full NASA image](https://science.nasa.gov/earth/earth-observatory/greece-4778/)
-
-**The answer at national scale is limited.** The estimated landscape average falls between the lightest and darkest of the three fabric targets. It also falls between their extremes on each of the two color axes. A single average can pass all three checks even if few individual landscapes resemble a printed shade. The study therefore leaves the frequency of a match and the uniform’s effectiveness unresolved. All numerical comparisons use satellite observations and the fabric specification. [Calculation and assumptions](results/visible-color/national-mean.md)
+*Greece from Terra on 19 August 2004. True-color MODIS image by Jeff Schmaltz, NASA GSFC. This crop shows the landscape that motivated the question. The measurements come from Sentinel-2 in 2025–2026.* [Full NASA image](https://science.nasa.gov/earth/earth-observatory/greece-4778/)
 
 ## What changed between spring and summer?
 
@@ -42,17 +81,20 @@ The Greek Army publishes three daylight color targets for woodland rip-stop No. 
 
 On the satellite side, the project tested the conversion on **928 Greek soil samples**. For simulated Sentinel-2A bands, the published Sovdat conversion gave a median color difference of **0.76 ΔE00** and a 90th percentile of **2.32** against laboratory spectra. Smaller values mean closer agreement. These errors apply to air-dried soil under the benchmark conditions. Establishing accuracy for a Greek landscape pixel would also require an independent measurement on the ground around the time of the overpass. [Greek soil benchmark](results/visible-color/soil-transfer.md) · [Outdoor-scene benchmark](results/visible-color/README.md)
 
-## Reproduce the main result
+## Reproduce
 
-With Python 3.11 or newer, run the two-year comparison from the repository root. The command uses the published samples and works offline once the dependencies are installed.
+With Python 3.11 or newer, from the repository root:
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
+source .venv/bin/activate              # Windows: .venv\Scripts\activate
+python -m pip install -r requirements-color.txt
+python -m unittest discover -v         # includes offline checks of the published numbers
 python compare_years.py results/2025 results/2026 runs/2025-2026
+python palette_match.py --output runs/palette-match
+python nir_match.py --output runs/nir
 ```
 
-[Full reproduction guide](docs/reproduce.md) · [Sampling and uncertainty](docs/methods.md) · [2025 observations, paired sites and scene manifest](results/2025/) · [2026 data](results/2026/)
+These commands use the published samples and run offline once the dependencies are installed. Resampling Sentinel-2 from scratch reads about 10.7 GB of remote raster blocks per year. [Full reproduction guide](docs/reproduce.md) · [Sampling and uncertainty](docs/methods.md) · [2025 observations, paired sites and scene manifest](results/2025/) · [2026 data](results/2026/)
 
-Contains modified Copernicus Sentinel data 2025–2026. © EuroGeographics for the administrative boundaries. © ESA WorldCover project 2021. [Data terms](docs/methods.md#data-sources)
+Contains modified Copernicus Sentinel data 2025–2026. © EuroGeographics for the administrative boundaries. © ESA WorldCover project 2021. [Data terms](docs/methods.md#data-sources) · Code under the [MIT License](LICENSE) · [How to cite](CITATION.cff)
