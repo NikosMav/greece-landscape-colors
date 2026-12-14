@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The colors of Greece</title>
+  <meta name="description" content="Sentinel-2 landscape colors compared with the Greek Lizard woodland fabric specification.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <h1>The colors of Greece</h1>
+      <p class="subtitle">Sentinel-2 landscape colors compared with the Greek Lizard woodland fabric specification</p>
+      <p class="header-link">
+        <a href="https://github.com/NikosMav/greece-landscape-colors">Code, data and methods</a>
+      </p>
+    </header>
+
+    <main>
+      <p id="status" class="status" role="status" hidden></p>
+
+      <section class="metrics" aria-label="Headline figures">
+        <article class="metric">
+          <p class="metric-label">Mean &Delta;E<sub>00</sub> to nearest fabric shade</p>
+          <p id="metric-fabric-de" class="metric-value">&mdash;</p>
+          <p id="metric-fabric-de-ci" class="metric-ci"></p>
+        </article>
+        <article class="metric">
+          <p class="metric-label">Land-area weight within &Delta;E<sub>00</sub> 5</p>
+          <p id="metric-within-5" class="metric-value">&mdash;</p>
+          <p id="metric-within-5-ci" class="metric-ci"></p>
+        </article>
+        <article class="metric">
+          <p class="metric-label">Mean &Delta;E<sub>00</sub> for best three observed colors</p>
+          <p id="metric-optimal-de" class="metric-value">&mdash;</p>
+          <p id="metric-optimal-de-ci" class="metric-ci"></p>
+        </article>
+        <article class="metric">
+          <p id="metric-nir-label" class="metric-label">Land-area weight inside fabric NIR limits</p>
+          <p id="metric-nir-inside" class="metric-value">&mdash;</p>
+          <p id="metric-nir-inside-ci" class="metric-ci"></p>
+        </article>
+      </section>
+
+      <section class="section" aria-labelledby="palettes-heading">
+        <h2 id="palettes-heading">Palette comparison</h2>
+        <div id="palettes" class="palettes"></div>
+      </section>
+
+      <section class="section" aria-labelledby="map-heading">
+        <div class="section-head">
+          <h2 id="map-heading">Landscape observations</h2>
+          <div class="controls">
+            <div class="control-block">
+              <span class="control-label" id="lbl-season">Season</span>
+              <div class="seg-group" role="group" aria-labelledby="lbl-season" data-control="season">
+                <button type="button" data-value="spring" aria-pressed="true">April&ndash;May</button>
+                <button type="button" data-value="summer" aria-pressed="false">July&ndash;August</button>
+              </div>
+            </div>
+            <div class="control-block">
+              <span class="control-label" id="lbl-year">Year</span>
+              <div class="seg-group" role="group" aria-labelledby="lbl-year" data-control="year">
+                <button type="button" data-value="2025" aria-pressed="true">2025</button>
+                <button type="button" data-value="2026" aria-pressed="false">2026</button>
+              </div>
+            </div>
+            <div class="control-block">
+              <span class="control-label" id="lbl-color">Color by</span>
+              <div class="seg-group" role="group" aria-labelledby="lbl-color" data-control="colorBy">
+                <button type="button" data-value="color" aria-pressed="true">Landscape color</button>
+                <button type="button" data-value="delta" aria-pressed="false">Distance to nearest fabric shade</button>
+                <button type="button" data-value="nir" aria-pressed="false">Near-infrared</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="explorer-grid">
+          <div class="map-wrap">
+            <svg id="map-svg" class="map-svg" viewBox="0 0 560 480" role="img" aria-label="Map of Greece showing sampled landscape sites"></svg>
+            <div id="map-legend" class="legend"></div>
+          </div>
+          <aside id="detail-panel" class="detail-panel" aria-label="Selected site details" aria-live="polite"></aside>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="scatter-heading">
+        <div class="section-head">
+          <h2 id="scatter-heading">Chromaticity (a*&ndash;b* plane)</h2>
+          <p id="scatter-subtitle" class="muted-note"></p>
+        </div>
+        <div class="scatter-wrap">
+          <svg id="scatter-svg" class="scatter-svg" viewBox="0 0 680 420" role="img" aria-label="CIELAB a* and b* scatter plot of landscape observations and fabric targets"></svg>
+        </div>
+      </section>
+
+      <section class="section notes-grid" aria-label="How to read this and limits">
+        <div>
+          <h2>How to read this</h2>
+          <p>
+            Every site color is modeled under D65 daylight from 10&nbsp;m Sentinel-2 surface reflectance seen from above, not from photographs taken on the ground. On Greek soils, this spectral-to-CIELAB conversion has a median error of 0.76&nbsp;&Delta;E<sub>00</sub> and a 90th-percentile error of 2.32&nbsp;&Delta;E<sub>00</sub>.
+          </p>
+          <p>
+            Color distance is reported in CIEDE2000 (&Delta;E<sub>00</sub>), where a value near 5 is an easily visible difference. For context, the Greek Lizard woodland specification accepts production fabric only within CMC(2:1) &Delta;E&nbsp;1 of each target shade.
+          </p>
+        </div>
+        <div>
+          <h2>Limits</h2>
+          <p>
+            The near-infrared check uses a single broad satellite band (Sentinel-2 B08), whereas the fabric specification constrains reflectance at every wavelength from 780 to 1000&nbsp;nm. Falling inside the broad-band envelope is therefore necessary but not sufficient for full spectral compliance.
+          </p>
+          <p>
+            This analysis compares colors only. It does not evaluate pattern geometry, spatial scale, surface texture, micro-shadowing, or camouflage effectiveness in the field.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Contains modified Copernicus Sentinel data 2025&ndash;2026. &copy; ESA WorldCover project 2021. &copy; EuroGeographics for the administrative boundaries.</p>
+    </footer>
+  </div>
+</body>
+</html>
