@@ -1,4 +1,6 @@
-# The national mean and the woodland textile specification
+# What is the single average color of Greece?
+
+> **In short:** an olive brown (L\* 33, a\* −1, b\* 16). It falls between the uniform's three colors on every axis. That sounds like a match, but an average can sit between colors that no real place has. The [palette analysis](../palette-match/README.md) checks each place separately and finds few matches. [Glossary](../../docs/glossary.md)
 
 The estimated mean color of the sampled Greek landscape sits within the range spanned by the three prescribed textile shades on each CIELAB axis separately. This establishes broad consistency in lightness and color coordinates for a single national average. A point can lie inside those three ranges without coinciding with any of the shades. The result gives no estimate of the fraction of landscapes that resemble the print. The [palette analysis](../palette-match/README.md) answers that question observation by observation: only 6% of the land-area weight lies within ΔE00 5 of a fabric shade.
 

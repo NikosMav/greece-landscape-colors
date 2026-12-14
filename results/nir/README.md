@@ -1,5 +1,7 @@
 # Does the fabric match Greece in near-infrared?
 
+> **In short:** mostly yes. Near-infrared is light just beyond red that night-vision devices see. The fabric must reflect 24–40% of it, and 71% of Greek land does the same. But only 3% of the land matches the same uniform color in both visible light and infrared. [Glossary](../../docs/glossary.md)
+
 Camouflage fabric is specified beyond visible color. Night-vision devices and NIR-sensitive cameras see reflected light from about 700 to 1000 nm, where green leaves are bright and many dyes are dark. Table III of the same specification ([PDF p. 156](https://prodiagrafes.army.gr/wp-content/uploads/ΠΕΔ-Α-00474-Υφάσματα-Έκδ.3.pdf#page=156)) therefore requires each woodland shade to reflect a set share of light at every wavelength from 780 to 1000 nm.
 
 | Fabric shade | Required NIR reflectance |

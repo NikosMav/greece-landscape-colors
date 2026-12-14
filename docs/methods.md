@@ -1,5 +1,7 @@
 # Methods and limitations
 
+> **In short:** Greece is split into 30 km squares with one random point on land in each. For every point the study reads clear-sky Sentinel-2 pixels in spring and summer, keeps a typical reading per season, and weights each point by the land in its square. Uncertainty ranges come from repeating the analysis on resampled groups of neighboring squares. This page gives the exact settings and the known weak spots. [Glossary](glossary.md)
+
 ## Sampling design
 
 | Decision | Implementation |

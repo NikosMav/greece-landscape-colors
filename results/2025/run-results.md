@@ -1,4 +1,6 @@
-# First national run
+# First national run, 2025
+
+> **In short:** the 2025 run sampled 356 places and read 579 satellite images in about 15 minutes. 337 places had at least two clear images in both spring and summer. Grassland and cropland brightened most in summer; tree cover barely changed. [Glossary](../../docs/glossary.md)
 
 April–May and July–August 2025, Sentinel-2 Collection 1 surface reflectance.
 

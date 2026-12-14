@@ -58,7 +58,7 @@
   function fmtDeltaMetric(metric) {
     const est = fmtNum(metric.estimate, 1);
     const ci = metric.ci95
-      ? `95% CI ${fmtNum(metric.ci95[0], 1)}\u2013${fmtNum(metric.ci95[1], 1)}`
+      ? `likely range ${fmtNum(metric.ci95[0], 1)}\u2013${fmtNum(metric.ci95[1], 1)}`
       : '';
     return { est, ci };
   }
@@ -67,7 +67,7 @@
     const s = shareScale(metric);
     const est = `${Math.round(metric.estimate * s)}%`;
     const ci = metric.ci95
-      ? `95% CI ${Math.round(metric.ci95[0] * s)}\u2013${Math.round(metric.ci95[1] * s)}%`
+      ? `likely range ${Math.round(metric.ci95[0] * s)}\u2013${Math.round(metric.ci95[1] * s)}%`
       : '';
     return { est, ci };
   }
@@ -163,7 +163,7 @@
     document.getElementById('metric-optimal-de').textContent = optDe.est;
     document.getElementById('metric-optimal-de-ci').textContent = optDe.ci;
     document.getElementById('metric-nir-label').textContent =
-      `Land-area weight inside fabric NIR limits (${env[0]}\u2013${env[1]}%)`;
+      `Share of land inside the fabric\u2019s infrared limits (${env[0]}\u2013${env[1]}%)`;
     document.getElementById('metric-nir-inside').textContent = nirIn.est;
     document.getElementById('metric-nir-inside-ci').textContent = nirIn.ci;
   }
@@ -172,9 +172,9 @@
     const container = document.getElementById('palettes');
     container.replaceChildren();
     const rows = [
-      { label: 'Fabric specification (\u03a0\u0395\u0394-\u0391-00474 Table I)', data: state.summary.palettes.fabric, names: SHADE_NAMES },
-      { label: 'Best three observed landscape colors', data: state.summary.palettes.optimal_observed_three, names: null },
-      { label: 'Pooled national mean', data: state.summary.palettes.single_pooled_mean, names: null }
+      { label: 'The uniform\u2019s three colors (official specification)', data: state.summary.palettes.fabric, names: SHADE_NAMES },
+      { label: 'Best three colors of Greece (picked from the measurements)', data: state.summary.palettes.optimal_observed_three, names: null },
+      { label: 'One average color of Greece', data: state.summary.palettes.single_pooled_mean, names: null }
     ];
 
     for (const row of rows) {
@@ -199,7 +199,7 @@
       rowEl.appendChild(swatches);
 
       const scoreEl = el('div', { class: 'palette-score' });
-      scoreEl.appendChild(el('strong', {}, `Mean \u0394E00 ${score.est}`));
+      scoreEl.appendChild(el('strong', {}, `Typical \u0394E ${score.est}`));
       if (score.ci) scoreEl.appendChild(el('span', {}, score.ci));
       rowEl.appendChild(scoreEl);
 
@@ -212,7 +212,7 @@
     legend.replaceChildren();
 
     if (state.colorBy === 'delta') {
-      legend.appendChild(el('div', {}, '\u0394E00 to nearest fabric shade (0\u201320)'));
+      legend.appendChild(el('div', {}, '\u0394E to the nearest uniform color (0\u201320)'));
       const wrap = el('div', { class: 'legend-bar-wrap' });
       wrap.appendChild(el('div', {
         class: 'legend-bar',
@@ -224,7 +224,7 @@
       legend.appendChild(ticks);
     } else if (state.colorBy === 'nir') {
       const [lo, hi] = state.nir.envelope_pct;
-      legend.appendChild(el('div', {}, `Near-infrared reflectance, B08 (fabric envelope ${lo}\u2013${hi}% outlined)`));
+      legend.appendChild(el('div', {}, `Infrared reflection, % (fabric limits ${lo}\u2013${hi}% outlined)`));
       const wrap = el('div', { class: 'legend-bar-wrap' });
       wrap.appendChild(el('div', {
         class: 'legend-bar',
@@ -242,14 +242,14 @@
       for (const t of ['10%', '20%', '30%', '40%', '50%', '60%']) ticks.appendChild(el('span', {}, t));
       legend.appendChild(ticks);
     } else {
-      legend.appendChild(el('div', {}, 'Modeled D65 landscape color of each Sentinel-2 site'));
+      legend.appendChild(el('div', {}, 'Daylight color of each measured place'));
     }
 
     const hasNonPhysical = state.currentObs.some((o) => o.physical === false);
     if (hasNonPhysical) {
       const note = el('div', { class: 'legend-note' });
       note.appendChild(el('span', { class: 'dashed-sample', 'aria-hidden': 'true' }));
-      note.appendChild(el('span', {}, 'Dashed outline: non-physical conversion (negative XYZ coordinate)'));
+      note.appendChild(el('span', {}, 'Dashed outline: the color conversion gave an impossible color here'));
       legend.appendChild(note);
     }
   }

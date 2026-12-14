@@ -1,4 +1,6 @@
-# Do three-band color estimates transfer to Greek soils?
+# Is the satellite-to-color conversion accurate on Greek soils?
+
+> **In short:** yes, for bare soil. On 928 Greek soil samples measured in a laboratory, the published conversion used in this project has a typical error of ΔE 0.8, which is barely visible. It has not been tested on plants or mixed pixels. [Glossary](../../docs/glossary.md)
 
 The [first benchmark](README.md) measured how well three Sentinel-2 bands could recover daylight color from hyperspectral scenes in Portugal. This follow-up adds a published conversion and tests all three methods on **928 Greek soil spectra** that were kept out of fitting.
 

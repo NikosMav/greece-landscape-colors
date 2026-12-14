@@ -1,4 +1,6 @@
-# How sensitive is the national seasonal result?
+# Does the 2025–2026 difference survive other ways of measuring it?
+
+> **In short:** yes. Changing which image represents each season, matching the dates between years, removing water points, or changing how places are grouped for the uncertainty range moves the numbers a little. In every version, summer brightening is smaller in 2026 than in 2025. [Glossary](../../docs/glossary.md)
 
 The primary estimate uses one point per 30 km grid cell and a real observation nearest the median RGB triplet for each season. With exactly two dates, both observations are mathematically equidistant from the median. Selecting one can make the estimate sensitive to ordering or rounding. Clear observations can also fall in different parts of the season in different years.
 

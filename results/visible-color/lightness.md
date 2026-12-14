@@ -1,4 +1,6 @@
-# How much does a national average hide?
+# How much does the national average hide?
+
+> **In short:** a lot. On a lightness scale from 0 (black) to 100 (white), the middle 80% of places range from 23 to 43. The conversion gives an impossible color for 30 of 1,340 measurements, mostly under trees. Removing them barely moves the average. [Glossary](../../docs/glossary.md)
 
 Across 335 locations observed in four seasonal windows, the middle 80% of weighted site-season estimates span **22.63 to 42.82** on the daylight lightness scale (CIELAB L*). The weighted median is **30.62**. The previously reported **33.40** is the lightness of the pooled reflectance. Calculating lightness for each observation first and then averaging gives **31.94**. The two averages differ because the conversion from relative luminance to L* is nonlinear.
 

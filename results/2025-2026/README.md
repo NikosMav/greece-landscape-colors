@@ -1,4 +1,6 @@
-# Did the seasonal shift recur?
+# Did summer change Greece the same way in 2025 and 2026?
+
+> **In short:** in both years the land reflected more red light in summer than in spring. The rise was smaller in 2026 (1.6 points) than in 2025 (2.5 points), measured at the same 335 places. Cropland changed most between the years. [Glossary](../../docs/glossary.md)
 
 The two runs sampled the same 356 locations in Greece. The primary comparison uses the subset with at least two usable Sentinel-2 dates in each April–May and July–August window in both years.
 

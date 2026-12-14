@@ -1,5 +1,7 @@
 # What supports each claim?
 
+> **In short:** the uniform colors come from the Greek Armed Forces fabric specification ΠΕΔ-Α-00474. The landscape colors come from Copernicus Sentinel-2 images, with land-cover labels from ESA WorldCover. The color conversion comes from a peer-reviewed method, tested on independent measured spectra.
+
 ## The uniform
 
 | Source | What it documents | How this study uses it |
@@ -22,9 +24,6 @@ The specification answers “which colors were prescribed for this fabric?” Th
 
 ## Photo credits
 
-The [README](../README.md) pairs a satellite view with a historical uniform photograph. Both images provide context. The numerical analysis uses the archived Sentinel-2 observations and textile specification.
-
-| Photograph | Creator and reuse terms |
+| Image | Creator and reuse terms |
 | --- | --- |
-| [*Greece*, NASA Earth Observatory](https://science.nasa.gov/earth/earth-observatory/greece-4778/) | Jeff Schmaltz, MODIS Land Rapid Response Team, NASA GSFC. Terra MODIS, 19 August 2004. Cropped and resized for the cover. |
-| [*71st Airmobile Brigade.jpg*](https://commons.wikimedia.org/wiki/File:71st_Airmobile_Brigade.jpg) | Marcinberet, 12 July 2007. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The date places the photograph before the 2023 announcement. |
+| [*Greece*, NASA Earth Observatory](https://science.nasa.gov/earth/earth-observatory/greece-4778/) | Jeff Schmaltz, MODIS Land Rapid Response Team, NASA GSFC. Terra MODIS, 19 August 2004. Cropped and resized for the [README](../README.md). It provides context only; the measurements come from Sentinel-2. |

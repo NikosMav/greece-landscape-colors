@@ -1,4 +1,6 @@
-# How often does a Greek landscape match the fabric?
+# How often does a place in Greece match a uniform color?
+
+> **In short:** rarely. The typical place is ΔE 9.2 from the nearest of the uniform's three colors, a clearly visible difference. Only 6% of Greek land comes within ΔE 5. Greece is more olive and yellow than the fabric, and three colors picked from the measurements fit about twice as well. [What ΔE means](../../docs/glossary.md)
 
 The [national comparison](../visible-color/national-mean.md) showed that one pooled landscape color falls inside the range of the three woodland fabric shades. This analysis answers the question that comparison left open: **how often does an individual landscape observation come close to one of those shades?**
 

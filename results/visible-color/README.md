@@ -1,5 +1,7 @@
 # How much color can three Sentinel-2 bands recover?
 
+> **In short:** a satellite measures red, green and blue light differently from the human eye, so its readings need converting. Tested on 8,192 measured outdoor spectra from Portugal, a fitted conversion has a typical error of about ΔE 3, against about 5 for treating the bands as a normal photo. [Glossary](../../docs/glossary.md)
+
 The landscape analysis uses visible-band reflectance. A photograph of a textile records a different set of spectral responses. This benchmark estimates one part of that gap by comparing simulated Sentinel‑2 band values to CIE daylight colors computed from measured outdoor spectra.
 
 ![Median and 90th-percentile color error for the direct sRGB and fitted conversions on three Sentinel-2 platforms](color_error.png)

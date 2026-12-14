@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The colors of Greece</title>
-  <meta name="description" content="Sentinel-2 landscape colors compared with the Greek Lizard woodland fabric specification.">
+  <title>Do Greek landscapes match the Greek camouflage uniform?</title>
+  <meta name="description" content="Do Greek landscapes match the Greek camouflage uniform? Satellite colors of 335 places compared with the fabric's official colors.">
   <link rel="stylesheet" href="style.css">
   <script defer src="app.js"></script>
 </head>
 <body>
   <div class="page">
     <header class="site-header">
-      <h1>The colors of Greece</h1>
-      <p class="subtitle">Sentinel-2 landscape colors compared with the Greek Lizard woodland fabric specification</p>
+      <h1>Do Greek landscapes match the Greek camouflage uniform?</h1>
+      <p class="subtitle">The color of 335 places in Greece, measured by the Sentinel-2 satellites in spring and summer 2025&ndash;2026, compared with the three official colors of the army&rsquo;s woodland camouflage fabric. Click any dot on the map.</p>
       <p class="header-link">
         <a href="https://github.com/NikosMav/greece-landscape-colors">Code, data and methods</a>
       </p>
@@ -23,35 +23,35 @@
 
       <section class="metrics" aria-label="Headline figures">
         <article class="metric">
-          <p class="metric-label">Mean &Delta;E<sub>00</sub> to nearest fabric shade</p>
+          <p class="metric-label">Typical color difference (&Delta;E) from the nearest uniform color</p>
           <p id="metric-fabric-de" class="metric-value">&mdash;</p>
           <p id="metric-fabric-de-ci" class="metric-ci"></p>
         </article>
         <article class="metric">
-          <p class="metric-label">Land-area weight within &Delta;E<sub>00</sub> 5</p>
+          <p class="metric-label">Share of Greek land that is a close match (&Delta;E under 5)</p>
           <p id="metric-within-5" class="metric-value">&mdash;</p>
           <p id="metric-within-5-ci" class="metric-ci"></p>
         </article>
         <article class="metric">
-          <p class="metric-label">Mean &Delta;E<sub>00</sub> for best three observed colors</p>
+          <p class="metric-label">Typical difference if the uniform used the best three colors of Greece</p>
           <p id="metric-optimal-de" class="metric-value">&mdash;</p>
           <p id="metric-optimal-de-ci" class="metric-ci"></p>
         </article>
         <article class="metric">
-          <p id="metric-nir-label" class="metric-label">Land-area weight inside fabric NIR limits</p>
+          <p id="metric-nir-label" class="metric-label">Share of land inside the fabric&rsquo;s infrared limits</p>
           <p id="metric-nir-inside" class="metric-value">&mdash;</p>
           <p id="metric-nir-inside-ci" class="metric-ci"></p>
         </article>
       </section>
 
       <section class="section" aria-labelledby="palettes-heading">
-        <h2 id="palettes-heading">Palette comparison</h2>
+        <h2 id="palettes-heading">The uniform&rsquo;s colors and the colors of Greece</h2>
         <div id="palettes" class="palettes"></div>
       </section>
 
       <section class="section" aria-labelledby="map-heading">
         <div class="section-head">
-          <h2 id="map-heading">Landscape observations</h2>
+          <h2 id="map-heading">Every measured place</h2>
           <div class="controls">
             <div class="control-block">
               <span class="control-label" id="lbl-season">Season</span>
@@ -71,8 +71,8 @@
               <span class="control-label" id="lbl-color">Color by</span>
               <div class="seg-group" role="group" aria-labelledby="lbl-color" data-control="colorBy">
                 <button type="button" data-value="color" aria-pressed="true">Landscape color</button>
-                <button type="button" data-value="delta" aria-pressed="false">Distance to nearest fabric shade</button>
-                <button type="button" data-value="nir" aria-pressed="false">Near-infrared</button>
+                <button type="button" data-value="delta" aria-pressed="false">Distance to nearest uniform color</button>
+                <button type="button" data-value="nir" aria-pressed="false">Infrared</button>
               </div>
             </div>
           </div>
@@ -89,7 +89,7 @@
 
       <section class="section" aria-labelledby="scatter-heading">
         <div class="section-head">
-          <h2 id="scatter-heading">Chromaticity (a*&ndash;b* plane)</h2>
+          <h2 id="scatter-heading">Where the colors sit: green to red, blue to yellow</h2>
           <p id="scatter-subtitle" class="muted-note"></p>
         </div>
         <div class="scatter-wrap">
@@ -101,19 +101,19 @@
         <div>
           <h2>How to read this</h2>
           <p>
-            Every site color is modeled under D65 daylight from 10&nbsp;m Sentinel-2 surface reflectance seen from above, not from photographs taken on the ground. On Greek soils, this spectral-to-CIELAB conversion has a median error of 0.76&nbsp;&Delta;E<sub>00</sub> and a 90th-percentile error of 2.32&nbsp;&Delta;E<sub>00</sub>.
+            Color difference is shown as &Delta;E. 0 means identical, under 1 is invisible, 2&ndash;3 is visible side by side, 5 is clearly different and 10 is obviously different. The factory must dye the uniform fabric within about 1 of each official color.
           </p>
           <p>
-            Color distance is reported in CIEDE2000 (&Delta;E<sub>00</sub>), where a value near 5 is an easily visible difference. For context, the Greek Lizard woodland specification accepts production fabric only within CMC(2:1) &Delta;E&nbsp;1 of each target shade.
+            Each site&rsquo;s color is how a 10&nbsp;m square of ground would look in daylight, worked out from satellite measurements taken from above. On Greek soil samples this conversion is typically accurate to &Delta;E&nbsp;0.8.
           </p>
         </div>
         <div>
-          <h2>Limits</h2>
+          <h2>What this does not show</h2>
           <p>
-            The near-infrared check uses a single broad satellite band (Sentinel-2 B08), whereas the fabric specification constrains reflectance at every wavelength from 780 to 1000&nbsp;nm. Falling inside the broad-band envelope is therefore necessary but not sufficient for full spectral compliance.
+            It compares colors only. It does not test the pattern, the share of each color, texture or distance, so it says nothing direct about how well the uniform hides a person.
           </p>
           <p>
-            This analysis compares colors only. It does not evaluate pattern geometry, spatial scale, surface texture, micro-shadowing, or camouflage effectiveness in the field.
+            Infrared uses one broad satellite band (785&ndash;900&nbsp;nm). The fabric specification sets limits at every wavelength from 780 to 1000&nbsp;nm, so a site inside the band&rsquo;s limits might still fall outside them at some wavelengths.
           </p>
         </div>
       </section>
