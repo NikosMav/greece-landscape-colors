@@ -36,6 +36,7 @@ Satellite and textile colors would also need a common measurement reference and 
 
 1. The [national robustness checks](../results/2025-2026/sensitivity.md) cover timing, temporal aggregation, removal of points labelled water, and bootstrap block size. Residual shadow effects and independent land-cover labels remain untested.
 2. Benchmark source-block-aligned sampling before increasing the sample density.
+3. Validate the color conversion on vegetation and mixed-pixel spectra. The [palette analysis](../results/palette-match/README.md) relies on it for tree canopies, where 29 of the 30 nonphysical triplets occur.
 
 ## Data sources
 
