@@ -21,8 +21,15 @@ from shapely.strtree import STRtree
 
 from report import report
 from sources import (
-    BOUNDARY_URL, COLLECTION, RGB, STAC, get_json, observe, representative,
-    season_catalog, worldcover_labels,
+    BOUNDARY_URL,
+    COLLECTION,
+    RGB,
+    STAC,
+    get_json,
+    observe,
+    representative,
+    season_catalog,
+    worldcover_labels,
 )
 
 SITE_COLUMNS = ("site_id", "block", "lon", "lat", "weight_km2", "worldcover_code", "land_cover")
@@ -183,7 +190,10 @@ def run(args):
               flush=True)
         world_tiles = worldcover_labels(sites, args.workers)
         print(f'Labelled from {len(world_tiles)} WorldCover tiles', flush=True)
-    catalog_file = output / f".catalog-{args.year}.json"
+    query = json.dumps({"stac": STAC, "collection": COLLECTION, "year": args.year,
+                        "bounds": [round(value, 6) for value in country.bounds]}, sort_keys=True)
+    fingerprint = hashlib.sha256(query.encode()).hexdigest()[:12]
+    catalog_file = output / f".catalog-{args.year}-{fingerprint}.json"
     if catalog_file.exists():
         catalog = json.loads(catalog_file.read_text())
     else:

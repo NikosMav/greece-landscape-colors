@@ -3,13 +3,14 @@
 from collections import defaultdict
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import shapely
 from matplotlib.collections import PolyCollection
 from matplotlib.colors import LinearSegmentedColormap, Normalize
 from pyproj import Transformer
-import shapely
 
 RGB = ("red", "green", "blue")
 GROUPS = ("Tree cover", "Shrubland", "Grassland", "Cropland", "Built-up", "Bare or sparse")

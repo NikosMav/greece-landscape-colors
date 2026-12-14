@@ -10,8 +10,17 @@ import colour
 import numpy as np
 
 from validate_visible_color import (
-    BANDS, WL, cie_weights, color_errors, download_inputs, fetch, fit_xyz,
-    predict_held_out, sample_spectra, sensor_weights, stats,
+    BANDS,
+    WL,
+    cie_weights,
+    color_errors,
+    download_inputs,
+    fetch,
+    fit_xyz,
+    predict_held_out,
+    sample_spectra,
+    sensor_weights,
+    stats,
 )
 
 OSSL = "https://storage.googleapis.com/soilspec4gg-public/datasets/Geocradle"
@@ -137,7 +146,7 @@ def run(cache, output):
         "input_files": inputs,
     }
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
+    output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     for camera, platform in platforms.items():
         for dataset in ("portuguese_outdoor", "greek_lab_soils"):
             print(camera, dataset, platform[dataset]["pooled"])

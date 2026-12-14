@@ -1,19 +1,19 @@
 """Benchmark visible-band color estimates using independent outdoor reference scenes."""
 
 import argparse
+import json
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import file_digest
 from io import BytesIO
-import json
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.request import urlopen
 from zipfile import ZipFile
 
 import colour
+import numpy as np
 from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
-import numpy as np
 from openpyxl import load_workbook
 from scipy.io import loadmat
 
@@ -227,7 +227,7 @@ def run(cache, output):
                "spectra_per_scene": SPECTRA_PER_SCENE, "sample_counts": sample_counts,
                "cie_integral_fraction_within_range": dict(zip("XYZ", visible_xyz.round(8))),
                "platforms": cameras, "input_files": inputs}
-    output.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n")
+    output.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     plot_errors(cameras, output.with_name("color_error.png"))
     for camera, result in cameras.items():
         print(camera, result["pooled"])

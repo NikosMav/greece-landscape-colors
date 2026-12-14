@@ -5,12 +5,12 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pyarrow.parquet as pq
 
 from atlas import SITE_COLUMNS
 from report import RGB, summarize_changes
-import matplotlib.pyplot as plt
 
 
 def common_sites(earlier, later):
@@ -98,6 +98,8 @@ def plot_comparison(results, years, output):
 def compare(earlier, later, output):
     settings = [json.loads((path / "summary.json").read_text())["settings"]
                 for path in (earlier, later)]
+    if any(setting.get("benchmark_blocks") for setting in settings):
+        raise ValueError("Benchmark subsets cover a few grid blocks and cannot support national estimates.")
     years = [setting["year"] for setting in settings]
     if years[0] >= years[1]:
         raise ValueError("Provide the earlier run first and the later run second.")

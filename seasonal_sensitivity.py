@@ -1,8 +1,8 @@
 """Recompute the national two-year comparison under alternate sampling choices."""
 
 import argparse
-from collections import defaultdict
 import json
+from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -42,6 +42,29 @@ def median_changes(site_id, observations, common_bins):
     return seasons[1] - seasons[0]
 
 
+def tie_rule_change(pair, observations, rule):
+    """Seasonal change after resolving two-date seasons by a fixed rule.
+
+    With exactly two usable dates, both observations are equidistant from their
+    median, so the published nearest-to-median choice is a tie. Replace those
+    seasons by the earlier or later observation, or their mean, and keep every
+    other published triplet.
+    """
+    changes = []
+    for site, year in zip(pair, observations, strict=True):
+        triplets = {}
+        for season in ("spring", "summer"):
+            group = year[site["site_id"], season]
+            if len(group) == 2:
+                first, second = (np.array(group[key]) for key in sorted(group))
+                triplets[season] = {"earliest": first, "latest": second,
+                                    "mean": (first + second) / 2}[rule]
+            else:
+                triplets[season] = np.array([site[f"{season}_{band}"] for band in RGB])
+        changes.append(triplets["summer"] - triplets["spring"])
+    return np.array(changes)
+
+
 def run(earlier, later):
     dirs = (earlier, later)
     settings = [json.loads((d / "summary.json").read_text())["settings"] for d in dirs]
@@ -53,6 +76,7 @@ def run(earlier, later):
     changes = []
     medians = []
     shared_medians = []
+    tie_rules = {rule: [] for rule in ("earliest", "latest", "mean")}
     for pair in pairs:
         if not all(row["paired"] for row in pair):
             continue
@@ -64,6 +88,8 @@ def run(earlier, later):
             raise ValueError(f"Paired site {site['site_id']} lacks two usable bins per window.")
         medians.append(median)
         shared_medians.append(median_changes(site["site_id"], observations, True))
+        for rule, values in tie_rules.items():
+            values.append(tie_rule_change(pair, observations, rule))
     total_weight = sum(a["weight_km2"] for a, _ in pairs)
     seed = settings[0]["seed"]
 
@@ -89,6 +115,10 @@ def run(earlier, later):
         "component_median": estimate(all_sites, medians),
         "component_median_on_matched_sites": estimate(matched, medians),
         "matched_bin_median": estimate(matched, shared_medians),
+        "two_date_seasons": {str(s["year"]): sum(len(year[key]) == 2 for key in year
+                                                 if key[0] in {site["site_id"] for site in sites})
+                             for s, year in zip(settings, observations, strict=True)},
+        **{f"two_date_{rule}": estimate(all_sites, values) for rule, values in tie_rules.items()},
     }
 
 
