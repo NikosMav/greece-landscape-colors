@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: If you use this analysis or its data, please cite it as below.
+title: "Does Greek Lizard share the colors of Greece? A Sentinel-2 study of Greek landscape colors"
+type: software
+authors:
+  - family-names: Mavrapidis
+    given-names: Nikos
+repository-code: https://github.com/NikosMav/greece-landscape-colors
+url: https://nikosmav.github.io/greece-landscape-colors/
+license: MIT
+version: 1.1.0
+date-released: 2026-12-14
+keywords:
+  - Sentinel-2
+  - remote sensing
+  - colorimetry
+  - CIEDE2000
+  - camouflage
+  - Greece
